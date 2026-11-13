@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://escenas/gema_victoria.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images/gema_victoria.svg" id="2_gema"]
+[ext_resource type="Texture2D" path="res://personaje/degradado_luz.tres" id="3_luz"]
+
+[sub_resource type="RectangleShape2D" id="Forma_deteccion"]
+size = Vector2(80, 116)
+
+[sub_resource type="CanvasItemMaterial" id="Material_brillante"]
+light_mode = 1
+
+[node name="GemaVictoria" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("Forma_deteccion")
+
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(0, -28)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+material = SubResource("Material_brillante")
+texture = ExtResource("2_gema")
+
+[node name="LuzGema" type="PointLight2D" parent="Visual"]
+texture_filter = 2
+color = Color(0.3, 1, 0.85, 1)
+energy = 0.65
+texture = ExtResource("3_luz")
+texture_scale = 0.703125
+range_item_cull_mask = 1
+shadow_enabled = false

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://personaje/luz_antorcha.gd" id="1_parpadeo"]
+[ext_resource type="Texture2D" path="res://personaje/degradado_luz.tres" id="2_degradado"]
+
+[node name="LuzFogata" type="PointLight2D"]
+texture_filter = 2
+color = Color(1, 0.68, 0.34, 1)
+energy = 0.44
+range_item_cull_mask = 1
+shadow_enabled = false
+texture = ExtResource("2_degradado")
+texture_scale = 1.171875
+script = ExtResource("1_parpadeo")
+sprite_seguido = NodePath("")
+variacion = 0.05
+fase = 2.1

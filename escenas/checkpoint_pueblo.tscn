@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://escenas/checkpoint_pueblo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images/pueblo/farol.png" id="2_farol"]
+[ext_resource type="Texture2D" path="res://personaje/degradado_luz.tres" id="3_luz"]
+
+[sub_resource type="RectangleShape2D" id="Deteccion"]
+size = Vector2(110, 1500)
+
+[sub_resource type="CanvasItemMaterial" id="Visible"]
+light_mode = 1
+
+[node name="PuntoSeguro" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -300)
+shape = SubResource("Deteccion")
+
+[node name="Farol" type="Sprite2D" parent="."]
+position = Vector2(0, -62)
+scale = Vector2(0.45, 0.45)
+z_index = 5
+texture = ExtResource("2_farol")
+
+[node name="Luz" type="PointLight2D" parent="." groups=["luces_pueblo"]]
+position = Vector2(18, -80)
+texture_filter = 2
+color = Color(1, 0.8, 0.45, 1)
+energy = 0.23
+texture = ExtResource("3_luz")
+texture_scale = 0.8
+
+[node name="Nombre" type="Label" parent="."]
+material = SubResource("Visible")
+offset_left = -115.0
+offset_top = -162.0
+offset_right = 115.0
+offset_bottom = -135.0
+z_index = 7
+theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.03, 0.04, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "PUNTO SEGURO"
+horizontal_alignment = 1
