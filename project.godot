@@ -15,6 +15,10 @@ run/main_scene="res://escenas/pueblo_nivel_1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+AudioAmbiental="*res://sistemas/audio_ambiental.tscn"
+
 [display]
 
 window/stretch/mode="canvas_items"
