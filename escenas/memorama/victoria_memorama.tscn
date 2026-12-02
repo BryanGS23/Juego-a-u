@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/victoria_pueblo.tscn" id="1_victoria"]
+
+[node name="VictoriaMemorama" instance=ExtResource("1_victoria")]
+
+[node name="Margen" parent="Pantalla/Centro/Panel" index="0"]
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+
+[node name="Titulo" parent="Pantalla/Centro/Panel/Margen/Contenido" index="1"]
+theme_override_font_sizes/font_size = 42
+
+[node name="Separador" parent="Pantalla/Centro/Panel/Margen/Contenido" index="2"]
+text = "Memorias de la tierra"
+
+[node name="Mensaje" parent="Pantalla/Centro/Panel/Margen/Contenido" index="3"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 20
+
+[node name="Continuar" parent="Pantalla/Centro/Panel/Margen/Contenido/Botones" index="0"]
+theme_override_font_sizes/font_size = 16
+text = "Volver al pueblo"
+
+[node name="Reintentar" parent="Pantalla/Centro/Panel/Margen/Contenido/Botones" index="1"]
+theme_override_font_sizes/font_size = 16
+
+[node name="Ayuda" parent="Pantalla/Centro/Panel/Margen/Contenido" index="6"]
+visible = false
