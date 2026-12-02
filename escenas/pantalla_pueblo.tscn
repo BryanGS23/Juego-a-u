@@ -109,7 +109,7 @@ text = "Volver a jugar"
 
 [node name="Menu" type="Button" parent="Pantalla/Centro/Panel/Margen/Contenido/Botones"]
 layout_mode = 2
-text = "Menú principal"
+text = "Volver al pueblo"
 
 [node name="Ayuda" type="Label" parent="Pantalla/Centro/Panel/Margen/Contenido"]
 layout_mode = 2

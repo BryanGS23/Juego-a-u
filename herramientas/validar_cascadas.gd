@@ -135,6 +135,6 @@ func probar() -> void:
 		nivel._menu()
 		for i in range(8):
 			await physics_frame
-		verificar(current_scene.scene_file_path=="res://escenas/niveles.tscn" and not paused,"Menu funcional")
+		verificar(current_scene.scene_file_path=="res://escenas/pueblo_nivel_1.tscn" and not paused,"Regreso al pueblo funcional")
 	print("RESULTADO CASCADAS ",fallos," fallos")
 	quit(fallos)

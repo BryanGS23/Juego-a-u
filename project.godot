@@ -25,6 +25,14 @@ ProgresoOscuridad="*res://sistemas/progreso_oscuridad.tscn"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[input]
+
+interactuar={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":4194309)
+]
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

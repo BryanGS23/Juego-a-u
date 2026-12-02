@@ -196,11 +196,11 @@ func _reintentar() -> void:
 
 
 func _continuar() -> void:
-	_cambiar_escena("res://escenas/cascadas.tscn")
+	_menu()
 
 
 func _menu() -> void:
-	_cambiar_escena("res://escenas/niveles.tscn")
+	_cambiar_escena("res://escenas/pueblo_nivel_1.tscn")
 
 
 func _cambiar_escena(ruta: String) -> void:

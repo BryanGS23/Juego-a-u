@@ -66,14 +66,14 @@ func validar() -> void:
 	comprobar(jugador.altura_salto > 0.0 and jugador.sprite.position.y < sprite_inicial.y, "Salto visual original incorrecto")
 	comprobar(jugador.position == suelo, "El salto original altera el cuerpo fisico")
 	print("NIVEL 1: mapa diurno, personaje independiente y controles originales validados")
-	# Escape abre el selector sin interfaz superpuesta durante la partida.
+	# El pueblo central conserva la exploración al pulsar Escape.
 	var escape := InputEventAction.new()
 	escape.action = "ui_cancel"
 	escape.pressed = true
 	root.push_input(escape)
 	await pasos(12)
-	var selector = current_scene
-	comprobar(selector.scene_file_path == "res://escenas/niveles.tscn", "Escape no abre el selector")
+	comprobar(current_scene == nivel, "Escape saca al jugador del pueblo central")
+	var selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel2.pressed.emit()
 	await pasos(12)
 	nivel = current_scene
@@ -86,8 +86,8 @@ func validar() -> void:
 	comprobar(nivel.derrota.visible, "Game Over del Nivel 2 no funciona")
 	nivel.derrota.get_node(nivel.BOTONES + "Menu").pressed.emit()
 	await pasos(12)
-	selector = current_scene
-	comprobar(selector.scene_file_path == "res://escenas/niveles.tscn", "No regresa al selector")
+	comprobar(current_scene.scene_file_path == "res://escenas/pueblo_nivel_1.tscn", "No regresa al pueblo central")
+	selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel1.pressed.emit()
 	await pasos(12)
 	comprobar_nivel_1(current_scene)
@@ -100,29 +100,20 @@ func validar() -> void:
 	Input.action_release("ui_right")
 	comprobar(jugador.position.x <= 2255.0, "El jugador sale por el borde derecho")
 	comprobar_nivel_1(current_scene)
-	# La puerta original sigue llevando al selector mediante contacto real.
+	# La antigua entrada automática ya no saca al jugador del pueblo.
+	nivel = current_scene
 	current_scene.get_node("Player").position = Vector2(-2300, 144)
 	await pasos(12)
-	selector = current_scene
-	comprobar(selector.scene_file_path == "res://escenas/niveles.tscn", "La puerta original no abre el selector")
+	comprobar(current_scene == nivel, "La puerta original saca al jugador del pueblo central")
+	selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel2.pressed.emit()
 	await pasos(12)
 	nivel = current_scene
 	comprobar(nivel.scene_file_path == "res://escenas/pueblo.tscn" and not nivel.muerto and not nivel.victoria, "Selector Nivel 2 no reinicia estado")
-	nivel.menu.pressed.emit()
-	await pasos(12)
-	selector = current_scene
+	selector = await cargar("res://escenas/niveles.tscn")
 	selector.volver.pressed.emit()
 	await pasos(12)
 	comprobar(current_scene.scene_file_path == "res://escenas/cascadas.tscn", "Selector de Cascadas incorrecto")
-	print("SELECTOR: Nivel 1, Nivel 2, Cascadas y puerta original validados")
-	# Regresar al Nivel 1 conserva el acceso con Escape.
-	nivel = await cargar("res://escenas/pueblo_nivel_1.tscn")
-	escape = InputEventAction.new()
-	escape.action = "ui_cancel"
-	escape.pressed = true
-	root.push_input(escape)
-	await pasos(12)
-	comprobar(current_scene.scene_file_path == "res://escenas/niveles.tscn", "Escape del Nivel 1 incorrecto")
+	print("SELECTOR: Nivel 1, Nivel 2 y Cascadas validados")
 	print("RESULTADO NIVELES: ", fallos, " fallos")
 	quit(0 if fallos == 0 else 1)

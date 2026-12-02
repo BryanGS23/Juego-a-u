@@ -3,10 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://dqawwwi5ge0lo" path="res://assets/Atardecer pixelado sobre montañas y desierto.png" id="1_2vyjx"]
 [ext_resource type="Texture2D" uid="uid://d4ebxb4qsbpfl" path="res://assets/images/Sprite sheet del pueblo desértico medieval.png" id="2_kx6bm"]
 [ext_resource type="PackedScene" path="res://personaje/player_nivel_1.tscn" id="3_kx6bm"]
-[ext_resource type="PackedScene" uid="uid://boarcuv45o3ht" path="res://puerta.tscn" id="4_k8y0i"]
 
 [ext_resource type="Script" path="res://escenas/pueblo_nivel_1.gd" id="5_nivel1"]
 [ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="barra_oscuridad"]
+[ext_resource type="PackedScene" path="res://interfaz/dialogo_viaje.tscn" id="dialogo_viaje"]
+[ext_resource type="PackedScene" path="res://escenas/puerta_interactiva.tscn" id="puerta_interactiva"]
+[ext_resource type="PackedScene" uid="uid://yiwpuxexb8do" path="res://escenas/pueblo.tscn" id="destino_roca"]
+[ext_resource type="PackedScene" uid="uid://dmlqkrq3fpb4i" path="res://escenas/cascadas.tscn" id="destino_cascadas"]
+[ext_resource type="PackedScene" uid="uid://cn0bjq0co02ct" path="res://escenas/laberinto.tscn" id="destino_laberinto"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = 7.7891846
@@ -3907,9 +3911,30 @@ limit_top = -1100
 limit_right = 2300
 limit_bottom = 564
 
-[node name="Puerta" parent="." unique_id=1109936881 instance=ExtResource("4_k8y0i")]
-position = Vector2(-2448, 89)
-
 [node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
+
+[node name="Puertas" type="Node2D" parent="."]
+
+[node name="RocaDelAlba" parent="Puertas" instance=ExtResource("puerta_interactiva")]
+position = Vector2(-1130, 144)
+identificador = &"roca_del_alba"
+nombre_destino = "Roca del Alba"
+escena_destino = ExtResource("destino_roca")
+
+[node name="Cascadas" parent="Puertas" instance=ExtResource("puerta_interactiva")]
+position = Vector2(890, 144)
+identificador = &"cascadas"
+nombre_destino = "Cascadas"
+escena_destino = ExtResource("destino_cascadas")
+mensaje_confirmacion = "¿Quieres viajar a las Cascadas?"
+
+[node name="Laberinto" parent="Puertas" instance=ExtResource("puerta_interactiva")]
+position = Vector2(1170, 144)
+identificador = &"laberinto"
+nombre_destino = "Laberinto"
+escena_destino = ExtResource("destino_laberinto")
+mensaje_confirmacion = "¿Quieres entrar al Laberinto?"
+
+[node name="DialogoViaje" parent="." instance=ExtResource("dialogo_viaje")]
 
 [editable path="Player"]

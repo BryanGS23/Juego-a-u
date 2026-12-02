@@ -26,7 +26,6 @@ var punto_reaparicion: Vector2 = INICIO
 func _ready() -> void:
 	get_child(0).add_to_group("fondos_cascadas")
 	gema.recogida.connect(_al_recoger_gema)
-	continuar.hide()
 	panel.get_node("Pantalla/Centro/Panel/Margen/Contenido/Mensaje").text = "¡Aprendiste las palabras y devolviste la luz a las cascadas!"
 	reintentar.pressed.connect(_reintentar)
 	continuar.pressed.connect(_continuar)
@@ -196,7 +195,7 @@ func _continuar() -> void:
 
 
 func _menu() -> void:
-	_cambiar_escena("res://escenas/niveles.tscn")
+	_cambiar_escena("res://escenas/pueblo_nivel_1.tscn")
 
 
 func _cambiar_escena(ruta: String) -> void:

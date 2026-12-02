@@ -40,4 +40,6 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://escenas/niveles.tscn")
+	var resultado := get_tree().change_scene_to_file("res://escenas/pueblo_nivel_1.tscn")
+	if resultado != OK:
+		push_error("No se pudo volver al pueblo: " + error_string(resultado))

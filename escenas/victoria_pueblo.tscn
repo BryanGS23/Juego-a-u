@@ -4,3 +4,6 @@
 
 [node name="VictoriaPueblo" instance=ExtResource("1_base")]
 es_victoria = true
+
+[node name="Menu" parent="Pantalla/Centro/Panel/Margen/Contenido/Botones" index="2"]
+visible = false
