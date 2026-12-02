@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interfaz/barra_oscuridad.gd" id="1_barra"]
+[ext_resource type="Theme" path="res://escenas/tema_pueblo.tres" id="2_tema"]
+
+[sub_resource type="StyleBoxFlat" id="Marco"]
+bg_color = Color(0.055, 0.035, 0.085, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.58, 0.47, 0.35, 1)
+
+[sub_resource type="StyleBoxFlat" id="Luz"]
+bg_color = Color(0.95, 0.77, 0.38, 1)
+
+[sub_resource type="StyleBoxFlat" id="Oscuridad"]
+bg_color = Color(0.31, 0.19, 0.44, 1)
+
+[node name="BarraOscuridad" type="CanvasLayer"]
+layer = 8
+script = ExtResource("1_barra")
+
+[node name="Marco" type="PanelContainer" parent="."]
+offset_right = 280.0
+mouse_filter = 2
+theme = ExtResource("2_tema")
+theme_override_styles/panel = SubResource("Marco")
+
+[node name="Margen" type="MarginContainer" parent="Marco"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Contenido" type="VBoxContainer" parent="Marco/Margen"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="Marco/Margen/Contenido"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.69, 1)
+theme_override_font_sizes/font_size = 15
+text = "Oscuridad del mundo  100 %"
+horizontal_alignment = 1
+
+[node name="Barra" type="ProgressBar" parent="Marco/Margen/Contenido"]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Luz")
+theme_override_styles/fill = SubResource("Oscuridad")
+step = 0.0
+value = 100.0
+show_percentage = false

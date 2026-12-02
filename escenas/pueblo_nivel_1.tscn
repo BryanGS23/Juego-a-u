@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://boarcuv45o3ht" path="res://puerta.tscn" id="4_k8y0i"]
 
 [ext_resource type="Script" path="res://escenas/pueblo_nivel_1.gd" id="5_nivel1"]
+[ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="barra_oscuridad"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = 7.7891846
@@ -3908,5 +3909,7 @@ limit_bottom = 564
 
 [node name="Puerta" parent="." unique_id=1109936881 instance=ExtResource("4_k8y0i")]
 position = Vector2(-2448, 89)
+
+[node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
 
 [editable path="Player"]

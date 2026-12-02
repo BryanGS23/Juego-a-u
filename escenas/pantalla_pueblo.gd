@@ -2,6 +2,8 @@ extends CanvasLayer
 
 @export var es_victoria: bool = true
 
+@onready var _oscuridad_mundo: Label = $Pantalla/Centro/Panel/Margen/Contenido/OscuridadMundo
+
 
 func _ready() -> void:
 	if not es_victoria:
@@ -11,6 +13,10 @@ func _ready() -> void:
 
 
 func mostrar() -> void:
+	if es_victoria:
+		var oscuridad := ProgresoOscuridad.obtener_oscuridad()
+		_oscuridad_mundo.text = "Oscuridad del mundo  %d %%" % roundi(oscuridad)
+		_oscuridad_mundo.show()
 	show()
 	$Pantalla.modulate.a = 0.0
 	var entrada := create_tween()

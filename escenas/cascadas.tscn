@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://escenas/victoria_pueblo.tscn" id="16_victoria"]
 [ext_resource type="PackedScene" path="res://escenas/derrota_pueblo.tscn" id="17_derrota"]
 [ext_resource type="Script" path="res://personaje/player_pueblo.gd" id="18_movimiento"]
+[ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="barra_oscuridad"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = -352.0
@@ -9087,6 +9088,9 @@ vocabulario = ExtResource("15_vocabulario")
 [node name="VictoriaPueblo" parent="." instance=ExtResource("16_victoria")]
 
 [node name="DerrotaPueblo" parent="." instance=ExtResource("17_derrota")]
+
+[node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
+control_a_evitar = NodePath("../HUDPueblo/Marco")
 
 [editable path="Player"]
 [editable path="Puerta"]
