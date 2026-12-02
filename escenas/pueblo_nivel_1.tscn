@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://yiwpuxexb8do" path="res://escenas/pueblo.tscn" id="destino_roca"]
 [ext_resource type="PackedScene" uid="uid://dmlqkrq3fpb4i" path="res://escenas/cascadas.tscn" id="destino_cascadas"]
 [ext_resource type="PackedScene" uid="uid://cn0bjq0co02ct" path="res://escenas/laberinto.tscn" id="destino_laberinto"]
+[ext_resource type="PackedScene" path="res://escenas/memorama/memorama.tscn" id="destino_memorama"]
 [ext_resource type="Texture2D" uid="uid://mrma1bji76k" path="res://personaje/degradado_luz.tres" id="degradado_luz"]
 [ext_resource type="PackedScene" path="res://escenas/luz_fogata.tscn" id="luz_fogata"]
 [ext_resource type="Script" path="res://escenas/iluminacion_pueblo_central.gd" id="iluminacion_central"]
@@ -3935,6 +3936,13 @@ z_index = 4
 [node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
 
 [node name="Puertas" type="Node2D" parent="."]
+
+[node name="MemoriasDeLaTierra" parent="Puertas" instance=ExtResource("puerta_interactiva")]
+position = Vector2(-1950, 144)
+identificador = &"memorama"
+nombre_destino = "Memorias de la tierra"
+escena_destino = ExtResource("destino_memorama")
+mensaje_confirmacion = "¿Quieres entrar a Memorias de la tierra?"
 
 [node name="RocaDelAlba" parent="Puertas" instance=ExtResource("puerta_interactiva")]
 position = Vector2(-1130, 144)

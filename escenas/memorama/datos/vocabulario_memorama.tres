@@ -1,0 +1,64 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://escenas/memorama/datos/catalogo_memorama.gd" id="1_catalogo"]
+[ext_resource type="Script" path="res://escenas/memorama/datos/entrada_memorama.gd" id="2_entrada"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/tablilla_vacia.tres" id="3_vacia"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/aguila.tres" id="textura_aguila"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/serpiente.tres" id="textura_serpiente"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/coyote.tres" id="textura_coyote"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/arbol.tres" id="textura_arbol"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/agua.tres" id="textura_agua"]
+[ext_resource type="Texture2D" path="res://assets/images/memorama/texturas/tierra.tres" id="textura_tierra"]
+
+[sub_resource type="Resource" id="aguila"]
+script = ExtResource("2_entrada")
+identificador = &"aguila"
+nombre_espanol = "Águila"
+palabra_hnahnu = "nxu̱ni"
+ilustracion = ExtResource("textura_aguila")
+referencia = "https://www.idiomaotomi.org/sites/www.idiomaotomi.org/files/uploads/DicOtomiMezq_ote.pdf#page=287"
+
+[sub_resource type="Resource" id="serpiente"]
+script = ExtResource("2_entrada")
+identificador = &"serpiente"
+nombre_espanol = "Serpiente"
+palabra_hnahnu = "k’eñä"
+ilustracion = ExtResource("textura_serpiente")
+referencia = "https://www.idiomaotomi.org/sites/www.idiomaotomi.org/files/uploads/DicOtomiMezq_ote.pdf#page=175"
+
+[sub_resource type="Resource" id="coyote"]
+script = ExtResource("2_entrada")
+identificador = &"coyote"
+nombre_espanol = "Coyote"
+palabra_hnahnu = "miñ’yo"
+ilustracion = ExtResource("textura_coyote")
+referencia = "https://www.idiomaotomi.org/sites/www.idiomaotomi.org/files/uploads/DicOtomiMezq_ote.pdf#page=210"
+
+[sub_resource type="Resource" id="arbol"]
+script = ExtResource("2_entrada")
+identificador = &"arbol"
+nombre_espanol = "Árbol"
+palabra_hnahnu = "za"
+ilustracion = ExtResource("textura_arbol")
+referencia = "res://escenas/vocabulario_cascadas.gd"
+
+[sub_resource type="Resource" id="agua"]
+script = ExtResource("2_entrada")
+identificador = &"agua"
+nombre_espanol = "Agua"
+palabra_hnahnu = "dehe"
+ilustracion = ExtResource("textura_agua")
+referencia = "res://escenas/vocabulario_cascadas.gd"
+
+[sub_resource type="Resource" id="tierra"]
+script = ExtResource("2_entrada")
+identificador = &"tierra"
+nombre_espanol = "Tierra"
+palabra_hnahnu = "hai"
+ilustracion = ExtResource("textura_tierra")
+referencia = "res://escenas/vocabulario_cascadas.gd"
+
+[resource]
+script = ExtResource("1_catalogo")
+tablilla_vacia = ExtResource("3_vacia")
+entradas = Array[ExtResource("2_entrada")]([SubResource("aguila"), SubResource("serpiente"), SubResource("coyote"), SubResource("arbol"), SubResource("agua"), SubResource("tierra")])
