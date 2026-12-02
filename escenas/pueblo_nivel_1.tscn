@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://yiwpuxexb8do" path="res://escenas/pueblo.tscn" id="destino_roca"]
 [ext_resource type="PackedScene" uid="uid://dmlqkrq3fpb4i" path="res://escenas/cascadas.tscn" id="destino_cascadas"]
 [ext_resource type="PackedScene" uid="uid://cn0bjq0co02ct" path="res://escenas/laberinto.tscn" id="destino_laberinto"]
+[ext_resource type="Texture2D" uid="uid://mrma1bji76k" path="res://personaje/degradado_luz.tres" id="degradado_luz"]
+[ext_resource type="PackedScene" path="res://escenas/luz_fogata.tscn" id="luz_fogata"]
+[ext_resource type="Script" path="res://escenas/iluminacion_pueblo_central.gd" id="iluminacion_central"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = 7.7891846
@@ -3910,6 +3913,24 @@ limit_left = -2278
 limit_top = -1100
 limit_right = 2300
 limit_bottom = 564
+
+[node name="LuzPersonaje" type="PointLight2D" parent="Player"]
+texture_filter = 2
+position = Vector2(0, -16)
+color = Color(1, 0.86, 0.68, 1)
+energy = 0.95
+texture = ExtResource("degradado_luz")
+texture_scale = 1.0
+
+[node name="AmbientePuebloCentral" type="CanvasModulate" parent="." node_paths=PackedStringArray("luz_personaje", "luz_fogata")]
+color = Color(0.065, 0.055, 0.11, 1)
+script = ExtResource("iluminacion_central")
+luz_personaje = NodePath("../Player/LuzPersonaje")
+luz_fogata = NodePath("../TileMapLayer/LuzFogata")
+
+[node name="LuzFogata" parent="TileMapLayer" instance=ExtResource("luz_fogata")]
+position = Vector2(-8, 136)
+z_index = 4
 
 [node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
 
