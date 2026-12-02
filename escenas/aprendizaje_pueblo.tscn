@@ -1,0 +1,128 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://escenas/aprendizaje_pueblo.gd" id="1_script"]
+[ext_resource type="Theme" path="res://escenas/tema_palabras.tres" id="2_tema"]
+
+[node name="AprendizajePueblo" type="Node"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+visible = false
+layer = 30
+
+[node name="Pantalla" type="Control" parent="Interfaz"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+
+[node name="Fondo" type="ColorRect" parent="Interfaz/Pantalla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.07, 0.025, 0.14, 0.76)
+
+[node name="Centro" type="CenterContainer" parent="Interfaz/Pantalla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Interfaz/Pantalla/Centro"]
+layout_mode = 2
+
+[node name="Margen" type="MarginContainer" parent="Interfaz/Pantalla/Centro/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 18
+
+[node name="Contenido" type="VBoxContainer" parent="Interfaz/Pantalla/Centro/Panel/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Titulo" type="Label" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Forma ENDULZAR en hñähñu"
+horizontal_alignment = 1
+
+[node name="Instruccion" type="Label" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Ordena las letras o escribe la palabra. ¡Puedes intentarlo otra vez!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Ranuras" type="Label" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "_   _   _"
+horizontal_alignment = 1
+
+[node name="Banco" type="HBoxContainer" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Entrada" type="LineEdit" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Escribe aquí o pulsa las letras"
+max_length = 20
+alignment = 1
+
+[node name="Mensaje" type="Label" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+custom_minimum_size = Vector2(580, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Ya reuniste todas las letras de esta palabra."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Deshacer" type="Button" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+text = "Deshacer última letra"
+
+[node name="Comprobar" type="Button" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+text = "Comprobar palabra"
+
+[node name="Continuar" type="Button" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+visible = false
+layout_mode = 2
+text = "Seguir explorando"
+
+[node name="Menu" type="Button" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+text = "Volver al pueblo"
+
+[node name="Notificaciones" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="Aviso" type="PanelContainer" parent="Notificaciones"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 140.0
+offset_top = 174.0
+offset_right = -140.0
+offset_bottom = 280.0
+mouse_filter = 2
+theme = ExtResource("2_tema")
+
+[node name="Texto" type="Label" parent="Notificaciones/Aviso"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Completa las palabras para recuperar la gema."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

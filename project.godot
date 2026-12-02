@@ -11,14 +11,27 @@ config_version=5
 [application]
 
 config/name="HñaHñu"
-run/main_scene="res://escenas/pueblo.tscn"
+run/main_scene="res://escenas/pueblo_nivel_1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+AudioAmbiental="*res://sistemas/audio_ambiental.tscn"
+ProgresoOscuridad="*res://sistemas/progreso_oscuridad.tscn"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[input]
+
+interactuar={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":4194309)
+]
+}
 
 [physics]
 

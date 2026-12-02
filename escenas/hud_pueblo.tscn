@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Theme" path="res://escenas/tema_pueblo.tres" id="1_tema"]
+
+[node name="HUDPueblo" type="CanvasLayer"]
+layer = 5
+
+[node name="Marco" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 510.0
+offset_bottom = 108.0
+theme = ExtResource("1_tema")
+
+[node name="Margen" type="MarginContainer" parent="Marco"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Contenido" type="VBoxContainer" parent="Marco/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Zona" type="Label" parent="Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.82, 0.49, 1)
+text = "01  ENTRADA DEL PUEBLO"
+
+[node name="Objetivo" type="Label" parent="Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Reúne letras y aprende tres palabras para abrir la meta."
+
+[node name="Letras" type="Label" parent="Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.85, 0.75, 1, 1)
+text = "Endulzar 0/3  ·  Ángel 0/4  ·  Escribir 0/3"
+
+[node name="Palabras" type="Label" parent="Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.94, 0.82, 0.49, 1)
+text = "Palabras aprendidas  0/3"
+
+[node name="Controles" type="Label" parent="Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6, 0.71, 0.71, 1)
+text = "A / D o flechas · Espacio / W / ↑ para saltar"

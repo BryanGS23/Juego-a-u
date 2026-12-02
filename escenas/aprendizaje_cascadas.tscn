@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/aprendizaje_pueblo.tscn" id="1_base"]
+[ext_resource type="Script" path="res://escenas/aprendizaje_cascadas.gd" id="2_script"]
+[ext_resource type="Script" path="res://escenas/vocabulario_cascadas.gd" id="3_vocabulario"]
+
+[node name="AprendizajePueblo" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+vocabulario = ExtResource("3_vocabulario")

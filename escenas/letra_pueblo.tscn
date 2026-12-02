@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://escenas/letra_pueblo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://personaje/degradado_luz.tres" id="2_luz"]
+
+[sub_resource type="RectangleShape2D" id="Deteccion"]
+size = Vector2(76, 120)
+
+[sub_resource type="CanvasItemMaterial" id="Legible"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="Tarjeta"]
+bg_color = Color(0.34, 0.2, 0.46, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.86, 0.55, 1)
+shadow_color = Color(0.03, 0.02, 0.07, 0.65)
+shadow_size = 5
+
+[node name="LetraPueblo" type="Area2D" groups=["letras_pueblo"]]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Deteccion")
+
+[node name="Visual" type="Node2D" parent="."]
+material = SubResource("Legible")
+z_index = 10
+
+[node name="Tarjeta" type="PanelContainer" parent="Visual"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Tarjeta")
+
+[node name="Letra" type="Label" parent="Visual/Tarjeta"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+text = "U"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Significado" type="Label" parent="Visual"]
+offset_left = -90.0
+offset_top = 31.0
+offset_right = 90.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(1, 0.89, 0.67, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.02, 0.04, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "ENDULZAR"
+
+[node name="Luz" type="PointLight2D" parent="." groups=["luces_pueblo"]]
+texture_filter = 2
+color = Color(0.7, 0.5, 1, 1)
+energy = 0.2
+texture = ExtResource("2_luz")
+texture_scale = 0.35

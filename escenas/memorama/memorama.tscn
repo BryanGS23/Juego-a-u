@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/memorama/memorama.gd" id="1_memorama"]
+[ext_resource type="Resource" path="res://escenas/memorama/datos/vocabulario_memorama.tres" id="2_catalogo"]
+[ext_resource type="Theme" path="res://escenas/tema_pueblo.tres" id="3_tema"]
+[ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="4_oscuridad"]
+[ext_resource type="PackedScene" path="res://escenas/memorama/victoria_memorama.tscn" id="5_victoria"]
+
+[sub_resource type="StyleBoxFlat" id="MarcoTablero"]
+bg_color = Color(0.19, 0.106, 0.088, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.55, 0.32, 0.22, 1)
+shadow_color = Color(0.045, 0.023, 0.033, 0.55)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+
+[node name="Memorama" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_tema")
+script = ExtResource("1_memorama")
+catalogo = ExtResource("2_catalogo")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.091, 0.055, 0.06, 1)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 64.0
+offset_bottom = -12.0
+
+[node name="Marco" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("MarcoTablero")
+
+[node name="Margen" type="MarginContainer" parent="Centro/Marco"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Marco/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Centro/Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.53, 1)
+theme_override_font_sizes/font_size = 30
+text = "Memorias de la tierra"
+horizontal_alignment = 1
+
+[node name="Instruccion" type="Label" parent="Centro/Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Relaciona cada imagen con su nombre en hñähñu"
+horizontal_alignment = 1
+
+[node name="Contadores" type="HBoxContainer" parent="Centro/Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Parejas" type="Label" parent="Centro/Marco/Margen/Contenido/Contadores"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="Intentos" type="Label" parent="Centro/Marco/Margen/Contenido/Contadores"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="Tablero" type="GridContainer" parent="Centro/Marco/Margen/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 9
+theme_override_constants/v_separation = 9
+columns = 4
+
+[node name="Mensaje" type="Label" parent="Centro/Marco/Margen/Contenido"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="Centro/Marco/Margen/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Reiniciar" type="Button" parent="Centro/Marco/Margen/Contenido/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Reiniciar memorama"
+
+[node name="Volver" type="Button" parent="Centro/Marco/Margen/Contenido/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Volver al pueblo"
+
+[node name="BarraOscuridad" parent="." instance=ExtResource("4_oscuridad")]
+
+[node name="VictoriaMemorama" parent="." instance=ExtResource("5_victoria")]
+
+[node name="EsperaError" type="Timer" parent="."]
+one_shot = true
+
+[node name="EsperaMensaje" type="Timer" parent="."]
+one_shot = true

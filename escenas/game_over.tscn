@@ -39,4 +39,4 @@ text = "reintentar"
 
 [node name="Button2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=577367277]
 layout_mode = 2
-text = "ir al menu"
+text = "Volver al pueblo"

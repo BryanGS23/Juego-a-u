@@ -1,12 +1,13 @@
 
 extends CharacterBody2D
 
-@export var velocidad: float = 450.0
-@export var fuerza_salto: float = -800.0
+@export var velocidad: float = 900.0
+# Altura teorica = impulso^2 / (2 * gravedad): ~562 unidades en plataformas.
+@export var fuerza_salto: float = -1050.0
 @export var exploracion_libre: bool = false
-@export var velocidad_exploracion: float = 300.0
+@export var velocidad_exploracion: float = 600.0
 @export var limites_verticales: Vector2 = Vector2(90.0, 200.0)
-@export var impulso_salto_exploracion: float = 260.0
+@export var impulso_salto_exploracion: float = 500.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animacion: AnimationPlayer = $AnimationPlayer

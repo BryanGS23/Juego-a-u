@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dlv5xublhstf8"]
 
+[ext_resource type="PackedScene" path="res://personaje/luz_antorcha.tscn" id="7_antorcha"]
+
 [ext_resource type="Texture2D" uid="uid://dnig7uppnw4du" path="res://assets/personaje/Hoja de sprites de zorro pixelado animado.png" id="1_hqtel"]
 [ext_resource type="Script" uid="uid://caocgk3kyfotd" path="res://personaje/player.gd" id="1_sweqy"]
 [ext_resource type="Texture2D" uid="uid://bm2mfrdvhf5iw" path="res://assets/personaje/fall.png" id="3_3yqek"]
@@ -240,3 +242,5 @@ position = Vector2(1, -2)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=929390562]
 libraries/ = SubResource("AnimationLibrary_urp6f")
+
+[node name="LuzAntorcha" parent="." instance=ExtResource("7_antorcha")]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/letra_pueblo.tscn" id="1_base"]
+[ext_resource type="Script" path="res://escenas/vocabulario_cascadas.gd" id="2_vocabulario"]
+
+[sub_resource type="StyleBoxFlat" id="TarjetaRio"]
+bg_color = Color(0.025, 0.24, 0.29, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.53, 1, 0.89, 1)
+shadow_color = Color(0.01, 0.04, 0.08, 0.7)
+shadow_size = 6
+
+[node name="LetraCascadas" instance=ExtResource("1_base")]
+vocabulario = ExtResource("2_vocabulario")
+
+[node name="Tarjeta" parent="Visual" index="0"]
+theme_override_styles/panel = SubResource("TarjetaRio")
+
+[node name="Luz" parent="." index="2"]
+color = Color(0.3, 1, 0.85, 1)

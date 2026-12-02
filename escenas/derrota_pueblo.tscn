@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/pantalla_pueblo.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/images/corazon_roto.svg" id="2_corazon"]
+
+[node name="DerrotaPueblo" instance=ExtResource("1_base")]
+es_victoria = false
+
+[node name="Emblema" parent="Pantalla/Centro/Panel/Margen/Contenido" index="0"]
+texture = ExtResource("2_corazon")
+
+[node name="Titulo" parent="Pantalla/Centro/Panel/Margen/Contenido" index="1"]
+text = "GAME OVER"
+
+[node name="Separador" parent="Pantalla/Centro/Panel/Margen/Contenido" index="2"]
+text = "─── ◆ ───  LA NOCHE NO HA TERMINADO  ─── ◆ ───"
+
+[node name="Mensaje" parent="Pantalla/Centro/Panel/Margen/Contenido" index="3"]
+text = "Has caído en la oscuridad. ¡Inténtalo de nuevo!"
+
+[node name="Continuar" parent="Pantalla/Centro/Panel/Margen/Contenido/Botones" index="0"]
+visible = false
+
+[node name="Reintentar" parent="Pantalla/Centro/Panel/Margen/Contenido/Botones" index="1"]
+text = "Reintentar"

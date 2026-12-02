@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/puerta_interactiva.gd" id="1_puerta"]
+
+[sub_resource type="RectangleShape2D" id="AreaDeteccion"]
+resource_local_to_scene = true
+size = Vector2(112, 72)
+
+[node name="PuertaInteractiva" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_puerta")
+
+[node name="AreaDeteccion" type="CollisionShape2D" parent="."]
+shape = SubResource("AreaDeteccion")

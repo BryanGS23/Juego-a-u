@@ -5,34 +5,57 @@
 
 [node name="Niveles" type="Control" unique_id=2000655157]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_g6lji")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=590604794]
-layout_mode = 0
-offset_right = 1157.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_wyxks")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1506263135]
-layout_mode = 0
-offset_left = -2.0
-offset_top = -14.0
-offset_right = 1203.0
-offset_bottom = 718.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=566496949]
 layout_mode = 2
+theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=546774362]
 layout_mode = 2
-theme_override_font_sizes/font_size = 60
-text = "Seleciona nivel"
+theme_override_font_sizes/font_size = 44
+text = "Selecciona un nivel"
+horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1948702735]
+custom_minimum_size = Vector2(520, 64)
 layout_mode = 2
-text = "Pueblo"
+theme_override_font_sizes/font_size = 23
+text = "Nivel 1 · Pueblo original"
+
+[node name="ButtonNivel2" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(520, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Nivel 2 · La gema del alba"
 
 [node name="Button2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1420460787]
+custom_minimum_size = Vector2(520, 64)
 layout_mode = 2
-text = "cascadas"
+theme_override_font_sizes/font_size = 23
+text = "Cascadas"

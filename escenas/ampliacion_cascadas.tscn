@@ -1,0 +1,4644 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Paisaje pixelado de montañas y cascadasಿನ್ನೆ.png" id="1_nekfj"]
+[ext_resource type="Texture2D" path="res://escenas/textura_tablas_cascadas.tres" id="2_r24of"]
+[ext_resource type="Texture2D" path="res://assets/images/pueblo/farol.png" id="2_tg3aa"]
+[ext_resource type="Texture2D" path="res://escenas/textura_poste_cascadas.tres" id="3_d0t7h"]
+[ext_resource type="Script" path="res://escenas/peligro_pueblo.gd" id="3_e7td0"]
+[ext_resource type="Texture2D" path="res://personaje/degradado_luz.tres" id="3_wbfdf"]
+[ext_resource type="Texture2D" path="res://assets/images/pueblo/arbusto.png" id="4_h6r8i"]
+[ext_resource type="Texture2D" path="res://assets/images/pueblo/pinchos.png" id="4_r24of"]
+[ext_resource type="Script" path="res://escenas/checkpoint_pueblo.gd" id="6_h6r8i"]
+[ext_resource type="Texture2D" path="res://escenas/textura_piedra_cascadas.tres" id="7_d0t7h"]
+[ext_resource type="PackedScene" path="res://escenas/letra_cascadas.tscn" id="7_vctid"]
+[ext_resource type="PackedScene" path="res://escenas/checkpoint_cascadas.tscn" id="8_h6r8i"]
+[ext_resource type="Script" path="res://escenas/letra_pueblo.gd" id="8_wbfdf"]
+[ext_resource type="Script" path="res://escenas/vocabulario_cascadas.gd" id="9_e7td0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfin2"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2v0ow"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aiimu"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syflm"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l24g6"]
+size = Vector2(70, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u45h"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pktot"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddxhr"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_weewg"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_317k8"]
+size = Vector2(70, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qdyk"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xkmhk"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uyxgw"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkvo8"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ky7y"]
+size = Vector2(70, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yulyv"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esg8d"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1c346"]
+size = Vector2(70, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0q5f7"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1t45u"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7y62m"]
+size = Vector2(70, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vactg"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t00ow"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nk3t"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2x8c"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvfr1"]
+size = Vector2(650, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kysrp"]
+size = Vector2(9000, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7e5x"]
+size = Vector2(50, 4000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4j1g"]
+size = Vector2(50, 4000)
+
+[node name="AmpliacionCascadas" type="Node2D" unique_id=112280668]
+
+[node name="@Sprite2D@2" type="Sprite2D" parent="." unique_id=138863846 groups=["fondos_cascadas"]]
+modulate = Color(0.66, 0.76, 0.84, 1)
+light_mask = 0
+z_index = -20
+position = Vector2(-4400, 11)
+scale = Vector2(2.0315871, 2.082873)
+texture = ExtResource("1_nekfj")
+
+[node name="@Sprite2D@3" type="Sprite2D" parent="." unique_id=221515282 groups=["fondos_cascadas"]]
+modulate = Color(0.66, 0.76, 0.84, 1)
+light_mask = 0
+z_index = -20
+position = Vector2(-8800, 11)
+scale = Vector2(2.0315871, 2.082873)
+texture = ExtResource("1_nekfj")
+
+[node name="Isla0" type="StaticBody2D" parent="." unique_id=961597264 groups=["plataformas_cascadas"]]
+position = Vector2(-2500, 580)
+
+[node name="@CollisionShape2D@4" type="CollisionShape2D" parent="Isla0" unique_id=1771878759]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_rfin2")
+
+[node name="@Sprite2D@5" type="Sprite2D" parent="Isla0" unique_id=635293279]
+z_index = 1
+position = Vector2(-130, -41.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_tg3aa")
+
+[node name="LuzPuente" type="PointLight2D" parent="Isla0" unique_id=641652446 groups=["luces_pueblo"]]
+position = Vector2(-118, -40)
+color = Color(1, 0.86, 0.64, 1)
+energy = 0.45
+texture = ExtResource("3_wbfdf")
+texture_scale = 1.5
+
+[node name="@Sprite2D@6" type="Sprite2D" parent="Isla0" unique_id=850512034]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@7" type="Sprite2D" parent="Isla0" unique_id=369689605]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@8" type="Sprite2D" parent="Isla0" unique_id=1007800435]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@9" type="Sprite2D" parent="Isla0" unique_id=1888589676]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@10" type="Sprite2D" parent="Isla0" unique_id=765909493]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@11" type="Sprite2D" parent="Isla0" unique_id=663013740]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@12" type="Sprite2D" parent="Isla0" unique_id=13246286]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@13" type="Line2D" parent="Isla0" unique_id=1245681610]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@14" type="Sprite2D" parent="Isla0" unique_id=272215592]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@15" type="Sprite2D" parent="Isla0" unique_id=1052760603]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@16" type="Sprite2D" parent="Isla0" unique_id=1116370640]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@17" type="Sprite2D" parent="Isla0" unique_id=240124261]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@18" type="Sprite2D" parent="Isla0" unique_id=1857452224]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@19" type="Line2D" parent="Isla0" unique_id=2042230091]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@20" type="Sprite2D" parent="Isla0" unique_id=547727897]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@21" type="Line2D" parent="Isla0" unique_id=1725450572]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@22" type="Line2D" parent="Isla0" unique_id=505639738]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@23" type="Line2D" parent="Isla0" unique_id=1107448355]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@24" type="Polygon2D" parent="Isla0" unique_id=993899221]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@25" type="Polygon2D" parent="Isla0" unique_id=1493295848]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@26" type="Polygon2D" parent="Isla0" unique_id=1183843894]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@27" type="Polygon2D" parent="Isla0" unique_id=1956607803]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@28" type="Line2D" parent="Isla0" unique_id=1514647755]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@29" type="Polygon2D" parent="Isla0" unique_id=686219876]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@30" type="Polygon2D" parent="Isla0" unique_id=169267600]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@31" type="Polygon2D" parent="Isla0" unique_id=1941800750]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@32" type="Polygon2D" parent="Isla0" unique_id=322568046]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla1" type="StaticBody2D" parent="." unique_id=18938460 groups=["plataformas_cascadas"]]
+position = Vector2(-2900, 420)
+
+[node name="@CollisionShape2D@33" type="CollisionShape2D" parent="Isla1" unique_id=768005398]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_2v0ow")
+
+[node name="@Sprite2D@34" type="Sprite2D" parent="Isla1" unique_id=1173198109]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@35" type="Sprite2D" parent="Isla1" unique_id=1755840103]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@36" type="Sprite2D" parent="Isla1" unique_id=1288773897]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@37" type="Sprite2D" parent="Isla1" unique_id=1098847173]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@38" type="Sprite2D" parent="Isla1" unique_id=338986335]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@39" type="Sprite2D" parent="Isla1" unique_id=419402850]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@40" type="Sprite2D" parent="Isla1" unique_id=1025080179]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@41" type="Sprite2D" parent="Isla1" unique_id=1696770131]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@42" type="Sprite2D" parent="Isla1" unique_id=2010786036]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@43" type="Line2D" parent="Isla1" unique_id=2109320091]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@44" type="Sprite2D" parent="Isla1" unique_id=1401468286]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@45" type="Sprite2D" parent="Isla1" unique_id=1181842032]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@46" type="Sprite2D" parent="Isla1" unique_id=1710473511]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@47" type="Sprite2D" parent="Isla1" unique_id=1376672611]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@48" type="Sprite2D" parent="Isla1" unique_id=1591475295]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@49" type="Sprite2D" parent="Isla1" unique_id=2028657961]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@50" type="Sprite2D" parent="Isla1" unique_id=455767575]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@51" type="Line2D" parent="Isla1" unique_id=221286658]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@52" type="Sprite2D" parent="Isla1" unique_id=1085887579]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@53" type="Line2D" parent="Isla1" unique_id=522049649]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@54" type="Line2D" parent="Isla1" unique_id=677848850]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@55" type="Line2D" parent="Isla1" unique_id=969884604]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@56" type="Polygon2D" parent="Isla1" unique_id=679399681]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@57" type="Polygon2D" parent="Isla1" unique_id=247951264]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@58" type="Polygon2D" parent="Isla1" unique_id=730702999]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@59" type="Polygon2D" parent="Isla1" unique_id=1091774150]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@60" type="Line2D" parent="Isla1" unique_id=63489135]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@61" type="Polygon2D" parent="Isla1" unique_id=899364347]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@62" type="Polygon2D" parent="Isla1" unique_id=881649725]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@63" type="Polygon2D" parent="Isla1" unique_id=369226595]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@64" type="Polygon2D" parent="Isla1" unique_id=255780617]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla2" type="StaticBody2D" parent="." unique_id=530533437 groups=["plataformas_cascadas"]]
+position = Vector2(-3300, 520)
+
+[node name="@CollisionShape2D@65" type="CollisionShape2D" parent="Isla2" unique_id=855758230]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_aiimu")
+
+[node name="@Sprite2D@66" type="Sprite2D" parent="Isla2" unique_id=1970296984]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@67" type="Sprite2D" parent="Isla2" unique_id=1668145207]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@68" type="Sprite2D" parent="Isla2" unique_id=641211190]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@69" type="Sprite2D" parent="Isla2" unique_id=775835908]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@70" type="Sprite2D" parent="Isla2" unique_id=236943638]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@71" type="Sprite2D" parent="Isla2" unique_id=622554040]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@72" type="Sprite2D" parent="Isla2" unique_id=1437851470]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@73" type="Sprite2D" parent="Isla2" unique_id=1145300519]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@74" type="Line2D" parent="Isla2" unique_id=1746726596]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@75" type="Sprite2D" parent="Isla2" unique_id=949036610]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@76" type="Sprite2D" parent="Isla2" unique_id=5396630]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@77" type="Sprite2D" parent="Isla2" unique_id=1798873422]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@78" type="Sprite2D" parent="Isla2" unique_id=1917177330]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@79" type="Sprite2D" parent="Isla2" unique_id=98308399]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@80" type="Sprite2D" parent="Isla2" unique_id=1412697438]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@81" type="Line2D" parent="Isla2" unique_id=833240672]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@82" type="Sprite2D" parent="Isla2" unique_id=1446808583]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@83" type="Line2D" parent="Isla2" unique_id=1912183655]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@84" type="Line2D" parent="Isla2" unique_id=735915266]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@85" type="Line2D" parent="Isla2" unique_id=713195403]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@86" type="Polygon2D" parent="Isla2" unique_id=1712770934]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@87" type="Polygon2D" parent="Isla2" unique_id=1679033921]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@88" type="Polygon2D" parent="Isla2" unique_id=185641210]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@89" type="Polygon2D" parent="Isla2" unique_id=1344289845]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@90" type="Line2D" parent="Isla2" unique_id=377859924]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@91" type="Polygon2D" parent="Isla2" unique_id=374891492]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@92" type="Polygon2D" parent="Isla2" unique_id=291986126]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@93" type="Polygon2D" parent="Isla2" unique_id=1635007783]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@94" type="Polygon2D" parent="Isla2" unique_id=87838649]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla3" type="StaticBody2D" parent="." unique_id=2015983185 groups=["plataformas_cascadas"]]
+position = Vector2(-3700, 320)
+
+[node name="@CollisionShape2D@95" type="CollisionShape2D" parent="Isla3" unique_id=1787733388]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_syflm")
+
+[node name="@Sprite2D@96" type="Sprite2D" parent="Isla3" unique_id=1726436843]
+z_index = 1
+position = Vector2(-130, -41.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_tg3aa")
+
+[node name="LuzPuente" type="PointLight2D" parent="Isla3" unique_id=1573766651 groups=["luces_pueblo"]]
+position = Vector2(-118, -40)
+color = Color(1, 0.86, 0.64, 1)
+energy = 0.45
+texture = ExtResource("3_wbfdf")
+texture_scale = 1.5
+
+[node name="@Sprite2D@97" type="Sprite2D" parent="Isla3" unique_id=803044515]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@98" type="Sprite2D" parent="Isla3" unique_id=1182237017]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@99" type="Sprite2D" parent="Isla3" unique_id=1446234574]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@100" type="Sprite2D" parent="Isla3" unique_id=712638262]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@101" type="Sprite2D" parent="Isla3" unique_id=1686218194]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@102" type="Sprite2D" parent="Isla3" unique_id=1469865223]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@103" type="Sprite2D" parent="Isla3" unique_id=370525699]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@104" type="Sprite2D" parent="Isla3" unique_id=755909880]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@105" type="Sprite2D" parent="Isla3" unique_id=90258104]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@106" type="Sprite2D" parent="Isla3" unique_id=1533030193]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@107" type="Sprite2D" parent="Isla3" unique_id=1611372694]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@108" type="Line2D" parent="Isla3" unique_id=809354273]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@109" type="Sprite2D" parent="Isla3" unique_id=951708137]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@110" type="Sprite2D" parent="Isla3" unique_id=316209599]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@111" type="Sprite2D" parent="Isla3" unique_id=1115910755]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@112" type="Sprite2D" parent="Isla3" unique_id=1859734968]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@113" type="Sprite2D" parent="Isla3" unique_id=977750493]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@114" type="Sprite2D" parent="Isla3" unique_id=676146782]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@115" type="Sprite2D" parent="Isla3" unique_id=191178205]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@116" type="Sprite2D" parent="Isla3" unique_id=1736793170]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@117" type="Sprite2D" parent="Isla3" unique_id=795696529]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@118" type="Line2D" parent="Isla3" unique_id=1638045089]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@119" type="Sprite2D" parent="Isla3" unique_id=1651375916]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@120" type="Line2D" parent="Isla3" unique_id=1751887282]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@121" type="Line2D" parent="Isla3" unique_id=1112825977]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@122" type="Line2D" parent="Isla3" unique_id=178324786]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@123" type="Polygon2D" parent="Isla3" unique_id=884984691]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@124" type="Polygon2D" parent="Isla3" unique_id=1675517024]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@125" type="Polygon2D" parent="Isla3" unique_id=18290579]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@126" type="Polygon2D" parent="Isla3" unique_id=796150841]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@127" type="Line2D" parent="Isla3" unique_id=89918177]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@128" type="Polygon2D" parent="Isla3" unique_id=1593741956]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@129" type="Polygon2D" parent="Isla3" unique_id=1821526419]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@130" type="Polygon2D" parent="Isla3" unique_id=1370025515]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@131" type="Polygon2D" parent="Isla3" unique_id=2138503113]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Pinchos" type="Area2D" parent="." unique_id=1155705131 groups=["peligros_pueblo"]]
+position = Vector2(-3585, 320)
+collision_layer = 0
+script = ExtResource("3_e7td0")
+descripcion = "Pinchos sobre el puente"
+
+[node name="@CollisionShape2D@132" type="CollisionShape2D" parent="Pinchos" unique_id=431390065]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_l24g6")
+
+[node name="Visual" type="Sprite2D" parent="Pinchos" unique_id=1050169148]
+z_index = 2
+position = Vector2(0, -24.140078)
+scale = Vector2(0.35019454, 0.35019454)
+texture = ExtResource("4_r24of")
+
+[node name="Isla4" type="StaticBody2D" parent="." unique_id=261086255 groups=["plataformas_cascadas"]]
+position = Vector2(-4100, 580)
+
+[node name="@CollisionShape2D@134" type="CollisionShape2D" parent="Isla4" unique_id=1014086849]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_3u45h")
+
+[node name="@Sprite2D@135" type="Sprite2D" parent="Isla4" unique_id=796807201]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.50167227, 0.50167227)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@136" type="Sprite2D" parent="Isla4" unique_id=537760497]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.50167227, 0.50167227)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@137" type="Sprite2D" parent="Isla4" unique_id=475746980]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06688963, 0.06688963)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@138" type="Sprite2D" parent="Isla4" unique_id=981341878]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@139" type="Sprite2D" parent="Isla4" unique_id=1090062887]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@140" type="Sprite2D" parent="Isla4" unique_id=273227334]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@141" type="Sprite2D" parent="Isla4" unique_id=131400833]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@142" type="Line2D" parent="Isla4" unique_id=1213572952]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@143" type="Sprite2D" parent="Isla4" unique_id=262598667]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@144" type="Sprite2D" parent="Isla4" unique_id=1797660063]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@145" type="Sprite2D" parent="Isla4" unique_id=1650383608]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@146" type="Sprite2D" parent="Isla4" unique_id=628738770]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@147" type="Sprite2D" parent="Isla4" unique_id=299541477]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@148" type="Line2D" parent="Isla4" unique_id=1429090959]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@149" type="Sprite2D" parent="Isla4" unique_id=2112325883]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@150" type="Line2D" parent="Isla4" unique_id=1376102849]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@151" type="Line2D" parent="Isla4" unique_id=772939055]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@152" type="Line2D" parent="Isla4" unique_id=1918861351]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@153" type="Polygon2D" parent="Isla4" unique_id=102716746]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@154" type="Polygon2D" parent="Isla4" unique_id=1343787054]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@155" type="Polygon2D" parent="Isla4" unique_id=200083483]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@156" type="Polygon2D" parent="Isla4" unique_id=523478290]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@157" type="Line2D" parent="Isla4" unique_id=1021769639]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@158" type="Polygon2D" parent="Isla4" unique_id=30352644]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@159" type="Polygon2D" parent="Isla4" unique_id=125441297]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@160" type="Polygon2D" parent="Isla4" unique_id=1864823527]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@161" type="Polygon2D" parent="Isla4" unique_id=484838831]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla5" type="StaticBody2D" parent="." unique_id=1224917542 groups=["plataformas_cascadas"]]
+position = Vector2(-4500, 420)
+
+[node name="@CollisionShape2D@162" type="CollisionShape2D" parent="Isla5" unique_id=1910216185]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_pktot")
+
+[node name="@Sprite2D@163" type="Sprite2D" parent="Isla5" unique_id=1308584315]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@164" type="Sprite2D" parent="Isla5" unique_id=693184148]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@165" type="Sprite2D" parent="Isla5" unique_id=667416821]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@166" type="Sprite2D" parent="Isla5" unique_id=1714911084]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@167" type="Sprite2D" parent="Isla5" unique_id=1141183872]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@168" type="Sprite2D" parent="Isla5" unique_id=35209621]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@169" type="Sprite2D" parent="Isla5" unique_id=621210180]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@170" type="Sprite2D" parent="Isla5" unique_id=904682563]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@171" type="Sprite2D" parent="Isla5" unique_id=591554948]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@172" type="Line2D" parent="Isla5" unique_id=496358163]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@173" type="Sprite2D" parent="Isla5" unique_id=485564423]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@174" type="Sprite2D" parent="Isla5" unique_id=866088730]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@175" type="Sprite2D" parent="Isla5" unique_id=1312981077]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@176" type="Sprite2D" parent="Isla5" unique_id=2046802935]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@177" type="Sprite2D" parent="Isla5" unique_id=1350733744]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@178" type="Sprite2D" parent="Isla5" unique_id=1226697761]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@179" type="Sprite2D" parent="Isla5" unique_id=1846069797]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@180" type="Line2D" parent="Isla5" unique_id=814903727]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@181" type="Sprite2D" parent="Isla5" unique_id=1443734558]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@182" type="Line2D" parent="Isla5" unique_id=1702705669]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@183" type="Line2D" parent="Isla5" unique_id=2090544202]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@184" type="Line2D" parent="Isla5" unique_id=1130671392]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@185" type="Polygon2D" parent="Isla5" unique_id=790362024]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@186" type="Polygon2D" parent="Isla5" unique_id=412192140]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@187" type="Polygon2D" parent="Isla5" unique_id=1835783695]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@188" type="Polygon2D" parent="Isla5" unique_id=286810013]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@189" type="Line2D" parent="Isla5" unique_id=474093301]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@190" type="Polygon2D" parent="Isla5" unique_id=1864189232]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@191" type="Polygon2D" parent="Isla5" unique_id=296809269]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@192" type="Polygon2D" parent="Isla5" unique_id=216976953]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@193" type="Polygon2D" parent="Isla5" unique_id=437222053]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla6" type="StaticBody2D" parent="." unique_id=1946969485 groups=["plataformas_cascadas"]]
+position = Vector2(-4900, 520)
+
+[node name="@CollisionShape2D@194" type="CollisionShape2D" parent="Isla6" unique_id=669653660]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_ddxhr")
+
+[node name="@Sprite2D@195" type="Sprite2D" parent="Isla6" unique_id=826311954]
+z_index = 1
+position = Vector2(-130, -41.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_tg3aa")
+
+[node name="LuzPuente" type="PointLight2D" parent="Isla6" unique_id=2017972278 groups=["luces_pueblo"]]
+position = Vector2(-118, -40)
+color = Color(1, 0.86, 0.64, 1)
+energy = 0.45
+texture = ExtResource("3_wbfdf")
+texture_scale = 1.5
+
+[node name="@Sprite2D@196" type="Sprite2D" parent="Isla6" unique_id=1380054233]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@197" type="Sprite2D" parent="Isla6" unique_id=748514551]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@198" type="Sprite2D" parent="Isla6" unique_id=2080785957]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@199" type="Sprite2D" parent="Isla6" unique_id=1918850560]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@200" type="Sprite2D" parent="Isla6" unique_id=1759439868]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@201" type="Sprite2D" parent="Isla6" unique_id=1408832686]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@202" type="Sprite2D" parent="Isla6" unique_id=1626934369]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@203" type="Sprite2D" parent="Isla6" unique_id=317306187]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@204" type="Line2D" parent="Isla6" unique_id=140128953]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@205" type="Sprite2D" parent="Isla6" unique_id=1575109669]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@206" type="Sprite2D" parent="Isla6" unique_id=1002918648]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@207" type="Sprite2D" parent="Isla6" unique_id=1027126541]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@208" type="Sprite2D" parent="Isla6" unique_id=97553454]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@209" type="Sprite2D" parent="Isla6" unique_id=1552799434]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@210" type="Sprite2D" parent="Isla6" unique_id=1847696893]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@211" type="Line2D" parent="Isla6" unique_id=1975473200]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@212" type="Sprite2D" parent="Isla6" unique_id=371980368]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@213" type="Line2D" parent="Isla6" unique_id=1719154295]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@214" type="Line2D" parent="Isla6" unique_id=1902987912]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@215" type="Line2D" parent="Isla6" unique_id=1123676837]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@216" type="Polygon2D" parent="Isla6" unique_id=530751185]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@217" type="Polygon2D" parent="Isla6" unique_id=1542804759]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@218" type="Polygon2D" parent="Isla6" unique_id=1067866133]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@219" type="Polygon2D" parent="Isla6" unique_id=559466270]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@220" type="Line2D" parent="Isla6" unique_id=1779735852]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@221" type="Polygon2D" parent="Isla6" unique_id=1532485865]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@222" type="Polygon2D" parent="Isla6" unique_id=7707162]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@223" type="Polygon2D" parent="Isla6" unique_id=1257159121]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@224" type="Polygon2D" parent="Isla6" unique_id=1685061462]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla7" type="StaticBody2D" parent="." unique_id=1909659447 groups=["plataformas_cascadas"]]
+position = Vector2(-5300, 320)
+
+[node name="@CollisionShape2D@225" type="CollisionShape2D" parent="Isla7" unique_id=1345229871]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_weewg")
+
+[node name="@Sprite2D@226" type="Sprite2D" parent="Isla7" unique_id=316035629]
+z_index = 2
+position = Vector2(-160, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@227" type="Sprite2D" parent="Isla7" unique_id=1214297286]
+z_index = 2
+position = Vector2(-10, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@228" type="Sprite2D" parent="Isla7" unique_id=689813658]
+z_index = 2
+position = Vector2(140, 0)
+scale = Vector2(0.06802721, 0.06802721)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@229" type="Sprite2D" parent="Isla7" unique_id=1909322467]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@230" type="Sprite2D" parent="Isla7" unique_id=1149418203]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@231" type="Sprite2D" parent="Isla7" unique_id=2060866253]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@232" type="Sprite2D" parent="Isla7" unique_id=831894214]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@233" type="Sprite2D" parent="Isla7" unique_id=2054522967]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@234" type="Sprite2D" parent="Isla7" unique_id=69157978]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@235" type="Sprite2D" parent="Isla7" unique_id=802797841]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@236" type="Sprite2D" parent="Isla7" unique_id=656107065]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-145, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@237" type="Line2D" parent="Isla7" unique_id=1117998091]
+z_index = 3
+points = PackedVector2Array(-149, 28, -123, 28, -149, 35, -123, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@238" type="Sprite2D" parent="Isla7" unique_id=640839544]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@239" type="Sprite2D" parent="Isla7" unique_id=1090979714]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@240" type="Sprite2D" parent="Isla7" unique_id=1346393717]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@241" type="Sprite2D" parent="Isla7" unique_id=921151912]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@242" type="Sprite2D" parent="Isla7" unique_id=862422567]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@243" type="Sprite2D" parent="Isla7" unique_id=1644742253]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@244" type="Sprite2D" parent="Isla7" unique_id=80006940]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@245" type="Sprite2D" parent="Isla7" unique_id=348824874]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@246" type="Sprite2D" parent="Isla7" unique_id=1588042893]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(127, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@247" type="Line2D" parent="Isla7" unique_id=1332749325]
+z_index = 3
+points = PackedVector2Array(123, 28, 149, 28, 123, 35, 149, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@248" type="Sprite2D" parent="Isla7" unique_id=1457907924]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(136, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@249" type="Line2D" parent="Isla7" unique_id=77395761]
+z_index = 3
+points = PackedVector2Array(-156, 2, 156, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@250" type="Line2D" parent="Isla7" unique_id=509624376]
+z_index = -1
+points = PackedVector2Array(-136, 40, 0, 70, 136, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@251" type="Line2D" parent="Isla7" unique_id=1526551216]
+z_index = 1
+points = PackedVector2Array(-136, 32, -130, 62, -140, 96, -132, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@252" type="Polygon2D" parent="Isla7" unique_id=1081397413]
+z_index = 1
+position = Vector2(-136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@253" type="Polygon2D" parent="Isla7" unique_id=1362448175]
+z_index = 1
+position = Vector2(-136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@254" type="Polygon2D" parent="Isla7" unique_id=1207650711]
+z_index = 1
+position = Vector2(-136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@255" type="Polygon2D" parent="Isla7" unique_id=609076581]
+z_index = 1
+position = Vector2(-136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@256" type="Line2D" parent="Isla7" unique_id=1459023676]
+z_index = 1
+points = PackedVector2Array(136, 32, 142, 62, 132, 96, 140, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@257" type="Polygon2D" parent="Isla7" unique_id=1267420564]
+z_index = 1
+position = Vector2(136, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@258" type="Polygon2D" parent="Isla7" unique_id=1674970195]
+z_index = 1
+position = Vector2(136, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@259" type="Polygon2D" parent="Isla7" unique_id=2069822017]
+z_index = 1
+position = Vector2(136, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@260" type="Polygon2D" parent="Isla7" unique_id=1849735885]
+z_index = 1
+position = Vector2(136, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Area2D@261" type="Area2D" parent="." unique_id=195596230 groups=["peligros_pueblo"]]
+position = Vector2(-5185, 320)
+collision_layer = 0
+script = ExtResource("3_e7td0")
+descripcion = "Pinchos sobre el puente"
+
+[node name="@CollisionShape2D@262" type="CollisionShape2D" parent="@Area2D@261" unique_id=36803293]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_317k8")
+
+[node name="Visual" type="Sprite2D" parent="@Area2D@261" unique_id=1186908681]
+z_index = 2
+position = Vector2(0, -24.140078)
+scale = Vector2(0.35019454, 0.35019454)
+texture = ExtResource("4_r24of")
+
+[node name="Isla8" type="StaticBody2D" parent="." unique_id=70614062 groups=["plataformas_cascadas"]]
+position = Vector2(-5700, 580)
+
+[node name="@CollisionShape2D@264" type="CollisionShape2D" parent="Isla8" unique_id=1193078595]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_4qdyk")
+
+[node name="@Sprite2D@265" type="Sprite2D" parent="Isla8" unique_id=2096303331]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@266" type="Sprite2D" parent="Isla8" unique_id=907039974]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@267" type="Sprite2D" parent="Isla8" unique_id=1149065369]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@268" type="Sprite2D" parent="Isla8" unique_id=1884524226]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@269" type="Sprite2D" parent="Isla8" unique_id=676318846]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@270" type="Sprite2D" parent="Isla8" unique_id=1239234778]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@271" type="Line2D" parent="Isla8" unique_id=1544147305]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@272" type="Sprite2D" parent="Isla8" unique_id=1076378323]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@273" type="Sprite2D" parent="Isla8" unique_id=642837747]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@274" type="Sprite2D" parent="Isla8" unique_id=763656139]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@275" type="Sprite2D" parent="Isla8" unique_id=1509112196]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@276" type="Sprite2D" parent="Isla8" unique_id=2073001653]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@277" type="Line2D" parent="Isla8" unique_id=1315661731]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@278" type="Sprite2D" parent="Isla8" unique_id=86322684]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@279" type="Line2D" parent="Isla8" unique_id=1599349122]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@280" type="Line2D" parent="Isla8" unique_id=1968585717]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@281" type="Line2D" parent="Isla8" unique_id=590440470]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@282" type="Polygon2D" parent="Isla8" unique_id=175632687]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@283" type="Polygon2D" parent="Isla8" unique_id=951313036]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@284" type="Polygon2D" parent="Isla8" unique_id=1346668544]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@285" type="Polygon2D" parent="Isla8" unique_id=21917158]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@286" type="Line2D" parent="Isla8" unique_id=7518017]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@287" type="Polygon2D" parent="Isla8" unique_id=1191183845]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@288" type="Polygon2D" parent="Isla8" unique_id=1236946424]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@289" type="Polygon2D" parent="Isla8" unique_id=1504973445]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@290" type="Polygon2D" parent="Isla8" unique_id=967321714]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla9" type="StaticBody2D" parent="." unique_id=740372074 groups=["plataformas_cascadas"]]
+position = Vector2(-6100, 420)
+
+[node name="@CollisionShape2D@291" type="CollisionShape2D" parent="Isla9" unique_id=470270911]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_xkmhk")
+
+[node name="@Sprite2D@292" type="Sprite2D" parent="Isla9" unique_id=2054799603]
+z_index = 1
+position = Vector2(-110, -41.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_tg3aa")
+
+[node name="LuzPuente" type="PointLight2D" parent="Isla9" unique_id=188654117 groups=["luces_pueblo"]]
+position = Vector2(-98, -40)
+color = Color(1, 0.86, 0.64, 1)
+energy = 0.45
+texture = ExtResource("3_wbfdf")
+texture_scale = 1.5
+
+[node name="@Sprite2D@293" type="Sprite2D" parent="Isla9" unique_id=704702536]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.50167227, 0.50167227)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@294" type="Sprite2D" parent="Isla9" unique_id=120472738]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.4347826, 0.4347826)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@295" type="Sprite2D" parent="Isla9" unique_id=2086796404]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@296" type="Sprite2D" parent="Isla9" unique_id=588793455]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@297" type="Sprite2D" parent="Isla9" unique_id=237766069]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@298" type="Sprite2D" parent="Isla9" unique_id=236530175]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@299" type="Sprite2D" parent="Isla9" unique_id=1334212312]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@300" type="Sprite2D" parent="Isla9" unique_id=1684858275]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@301" type="Line2D" parent="Isla9" unique_id=1075869623]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@302" type="Sprite2D" parent="Isla9" unique_id=239773045]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@303" type="Sprite2D" parent="Isla9" unique_id=1897967225]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@304" type="Sprite2D" parent="Isla9" unique_id=93478653]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@305" type="Sprite2D" parent="Isla9" unique_id=1381619313]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@306" type="Sprite2D" parent="Isla9" unique_id=771828135]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@307" type="Sprite2D" parent="Isla9" unique_id=1549253099]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@308" type="Sprite2D" parent="Isla9" unique_id=2141196272]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@309" type="Line2D" parent="Isla9" unique_id=1447295416]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@310" type="Sprite2D" parent="Isla9" unique_id=841759867]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@311" type="Line2D" parent="Isla9" unique_id=1595849777]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@312" type="Line2D" parent="Isla9" unique_id=360362624]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@313" type="Line2D" parent="Isla9" unique_id=458900920]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@314" type="Polygon2D" parent="Isla9" unique_id=842920983]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@315" type="Polygon2D" parent="Isla9" unique_id=427943864]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@316" type="Polygon2D" parent="Isla9" unique_id=731756939]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@317" type="Polygon2D" parent="Isla9" unique_id=584068569]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@318" type="Line2D" parent="Isla9" unique_id=288560128]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@319" type="Polygon2D" parent="Isla9" unique_id=1141253291]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@320" type="Polygon2D" parent="Isla9" unique_id=403083752]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@321" type="Polygon2D" parent="Isla9" unique_id=1204346442]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@322" type="Polygon2D" parent="Isla9" unique_id=1277714103]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla10" type="StaticBody2D" parent="." unique_id=244814961 groups=["plataformas_cascadas"]]
+position = Vector2(-6500, 520)
+
+[node name="@CollisionShape2D@323" type="CollisionShape2D" parent="Isla10" unique_id=1833774234]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_uyxgw")
+
+[node name="@Sprite2D@324" type="Sprite2D" parent="Isla10" unique_id=412602643]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@325" type="Sprite2D" parent="Isla10" unique_id=1019958653]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@326" type="Sprite2D" parent="Isla10" unique_id=729746324]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@327" type="Sprite2D" parent="Isla10" unique_id=810016856]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@328" type="Sprite2D" parent="Isla10" unique_id=1642451010]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@329" type="Sprite2D" parent="Isla10" unique_id=2049342379]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@330" type="Sprite2D" parent="Isla10" unique_id=37791206]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@331" type="Line2D" parent="Isla10" unique_id=772570794]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@332" type="Sprite2D" parent="Isla10" unique_id=93971683]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@333" type="Sprite2D" parent="Isla10" unique_id=85711235]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@334" type="Sprite2D" parent="Isla10" unique_id=434442897]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@335" type="Sprite2D" parent="Isla10" unique_id=238824903]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@336" type="Sprite2D" parent="Isla10" unique_id=1748434505]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@337" type="Sprite2D" parent="Isla10" unique_id=1468332333]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@338" type="Line2D" parent="Isla10" unique_id=1017927063]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@339" type="Sprite2D" parent="Isla10" unique_id=1781956869]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@340" type="Line2D" parent="Isla10" unique_id=1820751290]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@341" type="Line2D" parent="Isla10" unique_id=1655151582]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@342" type="Line2D" parent="Isla10" unique_id=1097896885]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@343" type="Polygon2D" parent="Isla10" unique_id=361056056]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@344" type="Polygon2D" parent="Isla10" unique_id=518320999]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@345" type="Polygon2D" parent="Isla10" unique_id=1652410660]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@346" type="Polygon2D" parent="Isla10" unique_id=1326592667]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@347" type="Line2D" parent="Isla10" unique_id=1551205375]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@348" type="Polygon2D" parent="Isla10" unique_id=838176392]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@349" type="Polygon2D" parent="Isla10" unique_id=1934500370]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@350" type="Polygon2D" parent="Isla10" unique_id=325545600]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@351" type="Polygon2D" parent="Isla10" unique_id=2006289544]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla11" type="StaticBody2D" parent="." unique_id=1477680727 groups=["plataformas_cascadas"]]
+position = Vector2(-6900, 320)
+
+[node name="@CollisionShape2D@352" type="CollisionShape2D" parent="Isla11" unique_id=18822474]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_pkvo8")
+
+[node name="@Sprite2D@353" type="Sprite2D" parent="Isla11" unique_id=1984881488]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@354" type="Sprite2D" parent="Isla11" unique_id=1187405118]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@355" type="Sprite2D" parent="Isla11" unique_id=2033545776]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@356" type="Sprite2D" parent="Isla11" unique_id=1219114587]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@357" type="Sprite2D" parent="Isla11" unique_id=748412242]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@358" type="Sprite2D" parent="Isla11" unique_id=2075466646]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@359" type="Sprite2D" parent="Isla11" unique_id=272189561]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@360" type="Sprite2D" parent="Isla11" unique_id=1174799485]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@361" type="Sprite2D" parent="Isla11" unique_id=402161258]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@362" type="Sprite2D" parent="Isla11" unique_id=859072285]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@363" type="Line2D" parent="Isla11" unique_id=1348965410]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@364" type="Sprite2D" parent="Isla11" unique_id=1899025001]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@365" type="Sprite2D" parent="Isla11" unique_id=336717405]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@366" type="Sprite2D" parent="Isla11" unique_id=923670680]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@367" type="Sprite2D" parent="Isla11" unique_id=1184269263]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@368" type="Sprite2D" parent="Isla11" unique_id=314575682]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@369" type="Sprite2D" parent="Isla11" unique_id=2046067453]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@370" type="Sprite2D" parent="Isla11" unique_id=882952041]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@371" type="Sprite2D" parent="Isla11" unique_id=2117439201]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@372" type="Sprite2D" parent="Isla11" unique_id=2116697114]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@373" type="Line2D" parent="Isla11" unique_id=1836022734]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@374" type="Sprite2D" parent="Isla11" unique_id=485961713]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@375" type="Line2D" parent="Isla11" unique_id=1935113943]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@376" type="Line2D" parent="Isla11" unique_id=1915184117]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@377" type="Line2D" parent="Isla11" unique_id=1574631253]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@378" type="Polygon2D" parent="Isla11" unique_id=128960913]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@379" type="Polygon2D" parent="Isla11" unique_id=366815888]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@380" type="Polygon2D" parent="Isla11" unique_id=901088181]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@381" type="Polygon2D" parent="Isla11" unique_id=256395761]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@382" type="Line2D" parent="Isla11" unique_id=1672399611]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@383" type="Polygon2D" parent="Isla11" unique_id=41078122]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@384" type="Polygon2D" parent="Isla11" unique_id=2000427272]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@385" type="Polygon2D" parent="Isla11" unique_id=1915481654]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@386" type="Polygon2D" parent="Isla11" unique_id=654781247]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Area2D@387" type="Area2D" parent="." unique_id=1947003476 groups=["peligros_pueblo"]]
+position = Vector2(-6785, 320)
+collision_layer = 0
+script = ExtResource("3_e7td0")
+descripcion = "Pinchos sobre el puente"
+
+[node name="@CollisionShape2D@388" type="CollisionShape2D" parent="@Area2D@387" unique_id=1849946627]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_3ky7y")
+
+[node name="Visual" type="Sprite2D" parent="@Area2D@387" unique_id=1327543258]
+z_index = 2
+position = Vector2(0, -24.140078)
+scale = Vector2(0.35019454, 0.35019454)
+texture = ExtResource("4_r24of")
+
+[node name="Isla12" type="StaticBody2D" parent="." unique_id=543746497 groups=["plataformas_cascadas"]]
+position = Vector2(-7300, 580)
+
+[node name="@CollisionShape2D@390" type="CollisionShape2D" parent="Isla12" unique_id=1569637393]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_yulyv")
+
+[node name="@Sprite2D@391" type="Sprite2D" parent="Isla12" unique_id=770251939]
+z_index = 1
+position = Vector2(-110, -41.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_tg3aa")
+
+[node name="LuzPuente" type="PointLight2D" parent="Isla12" unique_id=400163968 groups=["luces_pueblo"]]
+position = Vector2(-98, -40)
+color = Color(1, 0.86, 0.64, 1)
+energy = 0.45
+texture = ExtResource("3_wbfdf")
+texture_scale = 1.5
+
+[node name="@Sprite2D@392" type="Sprite2D" parent="Isla12" unique_id=51601945]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@393" type="Sprite2D" parent="Isla12" unique_id=1971277766]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@394" type="Sprite2D" parent="Isla12" unique_id=1185441945]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@395" type="Sprite2D" parent="Isla12" unique_id=131553829]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@396" type="Sprite2D" parent="Isla12" unique_id=211037670]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@397" type="Sprite2D" parent="Isla12" unique_id=2124011853]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@398" type="Line2D" parent="Isla12" unique_id=1290259434]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@399" type="Sprite2D" parent="Isla12" unique_id=142581986]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@400" type="Sprite2D" parent="Isla12" unique_id=479102375]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@401" type="Sprite2D" parent="Isla12" unique_id=2025441997]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@402" type="Sprite2D" parent="Isla12" unique_id=1300580646]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@403" type="Sprite2D" parent="Isla12" unique_id=1996268044]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@404" type="Line2D" parent="Isla12" unique_id=2016205617]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@405" type="Sprite2D" parent="Isla12" unique_id=1500429997]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@406" type="Line2D" parent="Isla12" unique_id=2076315448]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@407" type="Line2D" parent="Isla12" unique_id=973533547]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@408" type="Line2D" parent="Isla12" unique_id=1704040380]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@409" type="Polygon2D" parent="Isla12" unique_id=2010663847]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@410" type="Polygon2D" parent="Isla12" unique_id=614193845]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@411" type="Polygon2D" parent="Isla12" unique_id=1093122644]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@412" type="Polygon2D" parent="Isla12" unique_id=1798022433]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@413" type="Line2D" parent="Isla12" unique_id=1301431148]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@414" type="Polygon2D" parent="Isla12" unique_id=788465025]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@415" type="Polygon2D" parent="Isla12" unique_id=1996536573]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@416" type="Polygon2D" parent="Isla12" unique_id=1116905141]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@417" type="Polygon2D" parent="Isla12" unique_id=2036291911]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla13" type="StaticBody2D" parent="." unique_id=2146042961 groups=["plataformas_cascadas"]]
+position = Vector2(-7700, 420)
+
+[node name="@CollisionShape2D@418" type="CollisionShape2D" parent="Isla13" unique_id=1166133865]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_esg8d")
+
+[node name="@Sprite2D@419" type="Sprite2D" parent="Isla13" unique_id=1826287108]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@420" type="Sprite2D" parent="Isla13" unique_id=992374242]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@421" type="Sprite2D" parent="Isla13" unique_id=320683806]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@422" type="Sprite2D" parent="Isla13" unique_id=1731368396]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@423" type="Sprite2D" parent="Isla13" unique_id=139112512]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@424" type="Sprite2D" parent="Isla13" unique_id=207318367]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@425" type="Sprite2D" parent="Isla13" unique_id=638257456]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@426" type="Sprite2D" parent="Isla13" unique_id=1681147192]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@427" type="Line2D" parent="Isla13" unique_id=646899800]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@428" type="Sprite2D" parent="Isla13" unique_id=1867136354]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@429" type="Sprite2D" parent="Isla13" unique_id=46308897]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@430" type="Sprite2D" parent="Isla13" unique_id=2117918861]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@431" type="Sprite2D" parent="Isla13" unique_id=625507861]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@432" type="Sprite2D" parent="Isla13" unique_id=1119925039]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@433" type="Sprite2D" parent="Isla13" unique_id=1832621931]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@434" type="Sprite2D" parent="Isla13" unique_id=1734263275]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@435" type="Line2D" parent="Isla13" unique_id=66258588]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@436" type="Sprite2D" parent="Isla13" unique_id=983594098]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@437" type="Line2D" parent="Isla13" unique_id=338373819]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@438" type="Line2D" parent="Isla13" unique_id=500370999]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@439" type="Line2D" parent="Isla13" unique_id=169848615]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@440" type="Polygon2D" parent="Isla13" unique_id=1413179824]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@441" type="Polygon2D" parent="Isla13" unique_id=2097712806]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@442" type="Polygon2D" parent="Isla13" unique_id=1508211934]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@443" type="Polygon2D" parent="Isla13" unique_id=51177590]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@444" type="Line2D" parent="Isla13" unique_id=100890418]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@445" type="Polygon2D" parent="Isla13" unique_id=951997376]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@446" type="Polygon2D" parent="Isla13" unique_id=265404206]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@447" type="Polygon2D" parent="Isla13" unique_id=1830537081]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@448" type="Polygon2D" parent="Isla13" unique_id=1656667887]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="TroncoMovil" type="Area2D" parent="." unique_id=357329328 groups=["peligros_pueblo"]]
+position = Vector2(-7585, 410)
+collision_layer = 0
+script = ExtResource("3_e7td0")
+descripcion = "Tronco con pinchos"
+desplazamiento = Vector2(30, 0)
+periodo = 4.0
+
+[node name="@CollisionShape2D@449" type="CollisionShape2D" parent="TroncoMovil" unique_id=1442605428]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_1c346")
+
+[node name="Visual" type="Sprite2D" parent="TroncoMovil" unique_id=638832903]
+z_index = 2
+position = Vector2(0, -24.140078)
+scale = Vector2(0.35019454, 0.35019454)
+texture = ExtResource("4_r24of")
+
+[node name="Isla14" type="StaticBody2D" parent="." unique_id=1395571833 groups=["plataformas_cascadas"]]
+position = Vector2(-8100, 520)
+
+[node name="@CollisionShape2D@451" type="CollisionShape2D" parent="Isla14" unique_id=370638751]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_0q5f7")
+
+[node name="@Sprite2D@452" type="Sprite2D" parent="Isla14" unique_id=1020217396]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.50167227, 0.50167227)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@453" type="Sprite2D" parent="Isla14" unique_id=52693389]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.4347826, 0.4347826)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@454" type="Sprite2D" parent="Isla14" unique_id=1435259977]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@455" type="Sprite2D" parent="Isla14" unique_id=1396993831]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@456" type="Sprite2D" parent="Isla14" unique_id=748953877]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@457" type="Sprite2D" parent="Isla14" unique_id=1562006964]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@458" type="Sprite2D" parent="Isla14" unique_id=1402324575]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@459" type="Line2D" parent="Isla14" unique_id=1207660886]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@460" type="Sprite2D" parent="Isla14" unique_id=119750807]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@461" type="Sprite2D" parent="Isla14" unique_id=802223408]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@462" type="Sprite2D" parent="Isla14" unique_id=283744921]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@463" type="Sprite2D" parent="Isla14" unique_id=125876913]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@464" type="Sprite2D" parent="Isla14" unique_id=1798392954]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@465" type="Sprite2D" parent="Isla14" unique_id=1571276060]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@466" type="Line2D" parent="Isla14" unique_id=1220420320]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@467" type="Sprite2D" parent="Isla14" unique_id=1427934153]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@468" type="Line2D" parent="Isla14" unique_id=1064355977]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@469" type="Line2D" parent="Isla14" unique_id=1002191224]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@470" type="Line2D" parent="Isla14" unique_id=1222454967]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@471" type="Polygon2D" parent="Isla14" unique_id=1476240802]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@472" type="Polygon2D" parent="Isla14" unique_id=512651224]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@473" type="Polygon2D" parent="Isla14" unique_id=1346419007]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@474" type="Polygon2D" parent="Isla14" unique_id=1855615663]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@475" type="Line2D" parent="Isla14" unique_id=482179049]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@476" type="Polygon2D" parent="Isla14" unique_id=1362019635]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@477" type="Polygon2D" parent="Isla14" unique_id=1545402160]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@478" type="Polygon2D" parent="Isla14" unique_id=1349589098]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@479" type="Polygon2D" parent="Isla14" unique_id=991893363]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla15" type="StaticBody2D" parent="." unique_id=1114263006 groups=["plataformas_cascadas"]]
+position = Vector2(-8500, 320)
+
+[node name="@CollisionShape2D@480" type="CollisionShape2D" parent="Isla15" unique_id=2147205816]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_1t45u")
+
+[node name="@Sprite2D@481" type="Sprite2D" parent="Isla15" unique_id=159340722]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@482" type="Sprite2D" parent="Isla15" unique_id=843772225]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@483" type="Sprite2D" parent="Isla15" unique_id=1069237123]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@484" type="Sprite2D" parent="Isla15" unique_id=237496159]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@485" type="Sprite2D" parent="Isla15" unique_id=1273544532]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@486" type="Sprite2D" parent="Isla15" unique_id=434411819]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@487" type="Sprite2D" parent="Isla15" unique_id=167956471]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@488" type="Sprite2D" parent="Isla15" unique_id=1320641063]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@489" type="Sprite2D" parent="Isla15" unique_id=1770753289]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@490" type="Sprite2D" parent="Isla15" unique_id=446579526]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@491" type="Line2D" parent="Isla15" unique_id=355171807]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@492" type="Sprite2D" parent="Isla15" unique_id=378780621]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@493" type="Sprite2D" parent="Isla15" unique_id=637224337]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@494" type="Sprite2D" parent="Isla15" unique_id=500883640]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@495" type="Sprite2D" parent="Isla15" unique_id=234237794]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@496" type="Sprite2D" parent="Isla15" unique_id=584764293]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@497" type="Sprite2D" parent="Isla15" unique_id=391140035]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@498" type="Sprite2D" parent="Isla15" unique_id=78718465]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@499" type="Sprite2D" parent="Isla15" unique_id=1347322800]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@500" type="Sprite2D" parent="Isla15" unique_id=1823244845]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@501" type="Line2D" parent="Isla15" unique_id=811896858]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@502" type="Sprite2D" parent="Isla15" unique_id=236742072]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@503" type="Line2D" parent="Isla15" unique_id=289080929]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@504" type="Line2D" parent="Isla15" unique_id=2030016376]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@505" type="Line2D" parent="Isla15" unique_id=1173338242]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@506" type="Polygon2D" parent="Isla15" unique_id=1171944978]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@507" type="Polygon2D" parent="Isla15" unique_id=1802773735]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@508" type="Polygon2D" parent="Isla15" unique_id=1902525004]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@509" type="Polygon2D" parent="Isla15" unique_id=605057384]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@510" type="Line2D" parent="Isla15" unique_id=2029308382]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@511" type="Polygon2D" parent="Isla15" unique_id=606609055]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@512" type="Polygon2D" parent="Isla15" unique_id=318385744]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@513" type="Polygon2D" parent="Isla15" unique_id=1162934770]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@514" type="Polygon2D" parent="Isla15" unique_id=1408883286]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Area2D@515" type="Area2D" parent="." unique_id=1816895246 groups=["peligros_pueblo"]]
+position = Vector2(-8385, 320)
+collision_layer = 0
+script = ExtResource("3_e7td0")
+descripcion = "Pinchos sobre el puente"
+
+[node name="@CollisionShape2D@516" type="CollisionShape2D" parent="@Area2D@515" unique_id=380850258]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_7y62m")
+
+[node name="Visual" type="Sprite2D" parent="@Area2D@515" unique_id=2040287095]
+z_index = 2
+position = Vector2(0, -24.140078)
+scale = Vector2(0.35019454, 0.35019454)
+texture = ExtResource("4_r24of")
+
+[node name="Isla16" type="StaticBody2D" parent="." unique_id=1044323950 groups=["plataformas_cascadas"]]
+position = Vector2(-8900, 580)
+
+[node name="@CollisionShape2D@518" type="CollisionShape2D" parent="Isla16" unique_id=497895355]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_vactg")
+
+[node name="@Sprite2D@519" type="Sprite2D" parent="Isla16" unique_id=1141159757]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@520" type="Sprite2D" parent="Isla16" unique_id=292297705]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@521" type="Sprite2D" parent="Isla16" unique_id=89263352]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@522" type="Sprite2D" parent="Isla16" unique_id=1890411742]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@523" type="Sprite2D" parent="Isla16" unique_id=1923915336]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@524" type="Sprite2D" parent="Isla16" unique_id=1833361041]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@525" type="Line2D" parent="Isla16" unique_id=1032081243]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@526" type="Sprite2D" parent="Isla16" unique_id=1861840344]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@527" type="Sprite2D" parent="Isla16" unique_id=1542889546]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@528" type="Sprite2D" parent="Isla16" unique_id=426247597]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@529" type="Sprite2D" parent="Isla16" unique_id=1730793283]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@530" type="Sprite2D" parent="Isla16" unique_id=1503209983]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@531" type="Line2D" parent="Isla16" unique_id=834125233]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@532" type="Sprite2D" parent="Isla16" unique_id=1826393208]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@533" type="Line2D" parent="Isla16" unique_id=1674605775]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@534" type="Line2D" parent="Isla16" unique_id=745793418]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@535" type="Line2D" parent="Isla16" unique_id=2139457675]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@536" type="Polygon2D" parent="Isla16" unique_id=195007828]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@537" type="Polygon2D" parent="Isla16" unique_id=11533317]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@538" type="Polygon2D" parent="Isla16" unique_id=1611190592]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@539" type="Polygon2D" parent="Isla16" unique_id=503883616]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@540" type="Line2D" parent="Isla16" unique_id=226227819]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@541" type="Polygon2D" parent="Isla16" unique_id=549377517]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@542" type="Polygon2D" parent="Isla16" unique_id=1466267341]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@543" type="Polygon2D" parent="Isla16" unique_id=1310855993]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@544" type="Polygon2D" parent="Isla16" unique_id=1116403061]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla17" type="StaticBody2D" parent="." unique_id=749803414 groups=["plataformas_cascadas"]]
+position = Vector2(-9300, 420)
+
+[node name="@CollisionShape2D@545" type="CollisionShape2D" parent="Isla17" unique_id=131715065]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_t00ow")
+
+[node name="@Sprite2D@546" type="Sprite2D" parent="Isla17" unique_id=2065750596]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@547" type="Sprite2D" parent="Isla17" unique_id=1765565057]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@548" type="Sprite2D" parent="Isla17" unique_id=1829042854]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@549" type="Sprite2D" parent="Isla17" unique_id=1632193389]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@550" type="Sprite2D" parent="Isla17" unique_id=791103320]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@551" type="Sprite2D" parent="Isla17" unique_id=1268727410]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@552" type="Sprite2D" parent="Isla17" unique_id=35094836]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@553" type="Sprite2D" parent="Isla17" unique_id=710787493]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@554" type="Line2D" parent="Isla17" unique_id=1481161037]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@555" type="Sprite2D" parent="Isla17" unique_id=1992275127]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@556" type="Sprite2D" parent="Isla17" unique_id=403384122]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@557" type="Sprite2D" parent="Isla17" unique_id=933725794]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@558" type="Sprite2D" parent="Isla17" unique_id=557714551]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@559" type="Sprite2D" parent="Isla17" unique_id=2084296543]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@560" type="Sprite2D" parent="Isla17" unique_id=1154662513]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@561" type="Sprite2D" parent="Isla17" unique_id=444498488]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@562" type="Line2D" parent="Isla17" unique_id=190721155]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@563" type="Sprite2D" parent="Isla17" unique_id=1718929178]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@564" type="Line2D" parent="Isla17" unique_id=1843410705]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@565" type="Line2D" parent="Isla17" unique_id=1738358753]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@566" type="Line2D" parent="Isla17" unique_id=1113061857]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@567" type="Polygon2D" parent="Isla17" unique_id=726896117]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@568" type="Polygon2D" parent="Isla17" unique_id=618892832]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@569" type="Polygon2D" parent="Isla17" unique_id=388872080]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@570" type="Polygon2D" parent="Isla17" unique_id=916119385]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@571" type="Line2D" parent="Isla17" unique_id=141234729]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@572" type="Polygon2D" parent="Isla17" unique_id=2052210239]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@573" type="Polygon2D" parent="Isla17" unique_id=1690010907]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@574" type="Polygon2D" parent="Isla17" unique_id=634980002]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@575" type="Polygon2D" parent="Isla17" unique_id=1528033973]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla18" type="StaticBody2D" parent="." unique_id=1050716195 groups=["plataformas_cascadas"]]
+position = Vector2(-9700, 520)
+
+[node name="@CollisionShape2D@576" type="CollisionShape2D" parent="Isla18" unique_id=1117267596]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_8nk3t")
+
+[node name="@Sprite2D@577" type="Sprite2D" parent="Isla18" unique_id=978144773]
+z_index = 1
+position = Vector2(-110, -41.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_tg3aa")
+
+[node name="LuzPuente" type="PointLight2D" parent="Isla18" unique_id=314543250 groups=["luces_pueblo"]]
+position = Vector2(-98, -40)
+color = Color(1, 0.86, 0.64, 1)
+energy = 0.45
+texture = ExtResource("3_wbfdf")
+texture_scale = 1.5
+
+[node name="@Sprite2D@578" type="Sprite2D" parent="Isla18" unique_id=1203474975]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@579" type="Sprite2D" parent="Isla18" unique_id=241564759]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.44217688, 0.44217688)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@580" type="Sprite2D" parent="Isla18" unique_id=610415520]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@581" type="Sprite2D" parent="Isla18" unique_id=1405820249]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@582" type="Sprite2D" parent="Isla18" unique_id=2036503740]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@583" type="Sprite2D" parent="Isla18" unique_id=817301572]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@584" type="Sprite2D" parent="Isla18" unique_id=1481304383]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@585" type="Line2D" parent="Isla18" unique_id=741296282]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@586" type="Sprite2D" parent="Isla18" unique_id=830994996]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@587" type="Sprite2D" parent="Isla18" unique_id=1983770215]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@588" type="Sprite2D" parent="Isla18" unique_id=1725534506]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@589" type="Sprite2D" parent="Isla18" unique_id=1507875701]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@590" type="Sprite2D" parent="Isla18" unique_id=2100116512]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@591" type="Sprite2D" parent="Isla18" unique_id=530608048]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@592" type="Line2D" parent="Isla18" unique_id=580302297]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@593" type="Sprite2D" parent="Isla18" unique_id=651353338]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@594" type="Line2D" parent="Isla18" unique_id=147433521]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@595" type="Line2D" parent="Isla18" unique_id=313286717]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@596" type="Line2D" parent="Isla18" unique_id=746864565]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@597" type="Polygon2D" parent="Isla18" unique_id=1414882819]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@598" type="Polygon2D" parent="Isla18" unique_id=966543886]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@599" type="Polygon2D" parent="Isla18" unique_id=1108512856]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@600" type="Polygon2D" parent="Isla18" unique_id=479899027]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@601" type="Line2D" parent="Isla18" unique_id=1205374786]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@602" type="Polygon2D" parent="Isla18" unique_id=938832643]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@603" type="Polygon2D" parent="Isla18" unique_id=1918880668]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@604" type="Polygon2D" parent="Isla18" unique_id=658686040]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@605" type="Polygon2D" parent="Isla18" unique_id=158369528]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla19" type="StaticBody2D" parent="." unique_id=815932886 groups=["plataformas_cascadas"]]
+position = Vector2(-10100, 320)
+
+[node name="@CollisionShape2D@606" type="CollisionShape2D" parent="Isla19" unique_id=1896074162]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_e2x8c")
+
+[node name="@Sprite2D@607" type="Sprite2D" parent="Isla19" unique_id=400601221]
+z_index = 2
+position = Vector2(-140, 0)
+scale = Vector2(0.50167227, 0.50167227)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@608" type="Sprite2D" parent="Isla19" unique_id=436852944]
+z_index = 2
+position = Vector2(10, 0)
+scale = Vector2(0.4347826, 0.4347826)
+texture = ExtResource("7_d0t7h")
+centered = false
+
+[node name="@Sprite2D@609" type="Sprite2D" parent="Isla19" unique_id=498514171]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@610" type="Sprite2D" parent="Isla19" unique_id=280987192]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@611" type="Sprite2D" parent="Isla19" unique_id=515131723]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@612" type="Sprite2D" parent="Isla19" unique_id=2093949503]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@613" type="Sprite2D" parent="Isla19" unique_id=2072675949]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@614" type="Sprite2D" parent="Isla19" unique_id=191179643]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@615" type="Sprite2D" parent="Isla19" unique_id=1540736614]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@616" type="Sprite2D" parent="Isla19" unique_id=1425653399]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-125, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@617" type="Line2D" parent="Isla19" unique_id=1320078572]
+z_index = 3
+points = PackedVector2Array(-129, 28, -103, 28, -129, 35, -103, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@618" type="Sprite2D" parent="Isla19" unique_id=699800476]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@619" type="Sprite2D" parent="Isla19" unique_id=672275244]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@620" type="Sprite2D" parent="Isla19" unique_id=29324356]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@621" type="Sprite2D" parent="Isla19" unique_id=1359445828]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@622" type="Sprite2D" parent="Isla19" unique_id=243962383]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@623" type="Sprite2D" parent="Isla19" unique_id=1004571788]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@624" type="Sprite2D" parent="Isla19" unique_id=1132689027]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 344)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@625" type="Sprite2D" parent="Isla19" unique_id=416644372]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 408)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@626" type="Sprite2D" parent="Isla19" unique_id=260545398]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(107, 472)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@627" type="Line2D" parent="Isla19" unique_id=391707621]
+z_index = 3
+points = PackedVector2Array(103, 28, 129, 28, 103, 35, 129, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@628" type="Sprite2D" parent="Isla19" unique_id=764788964]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(116, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@629" type="Line2D" parent="Isla19" unique_id=848644330]
+z_index = 3
+points = PackedVector2Array(-136, 2, 136, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@630" type="Line2D" parent="Isla19" unique_id=1112526353]
+z_index = -1
+points = PackedVector2Array(-116, 40, 0, 70, 116, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@631" type="Line2D" parent="Isla19" unique_id=1180527098]
+z_index = 1
+points = PackedVector2Array(-116, 32, -110, 62, -120, 96, -112, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@632" type="Polygon2D" parent="Isla19" unique_id=506426761]
+z_index = 1
+position = Vector2(-116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@633" type="Polygon2D" parent="Isla19" unique_id=366521110]
+z_index = 1
+position = Vector2(-116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@634" type="Polygon2D" parent="Isla19" unique_id=228857859]
+z_index = 1
+position = Vector2(-116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@635" type="Polygon2D" parent="Isla19" unique_id=1280906525]
+z_index = 1
+position = Vector2(-116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@636" type="Line2D" parent="Isla19" unique_id=1884161202]
+z_index = 1
+points = PackedVector2Array(116, 32, 122, 62, 112, 96, 120, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@637" type="Polygon2D" parent="Isla19" unique_id=512811816]
+z_index = 1
+position = Vector2(116, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@638" type="Polygon2D" parent="Isla19" unique_id=58324900]
+z_index = 1
+position = Vector2(116, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@639" type="Polygon2D" parent="Isla19" unique_id=665545186]
+z_index = 1
+position = Vector2(116, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@640" type="Polygon2D" parent="Isla19" unique_id=650556337]
+z_index = 1
+position = Vector2(116, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="Isla20" type="StaticBody2D" parent="." unique_id=1840821862 groups=["plataformas_cascadas"]]
+position = Vector2(-10600, 520)
+
+[node name="@CollisionShape2D@641" type="CollisionShape2D" parent="Isla20" unique_id=1858478993]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_rvfr1")
+
+[node name="@Sprite2D@642" type="Sprite2D" parent="Isla20" unique_id=972138207]
+z_index = 2
+position = Vector2(-325, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@643" type="Sprite2D" parent="Isla20" unique_id=1755312799]
+z_index = 2
+position = Vector2(-175, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@644" type="Sprite2D" parent="Isla20" unique_id=650574962]
+z_index = 2
+position = Vector2(-25, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@645" type="Sprite2D" parent="Isla20" unique_id=176510423]
+z_index = 2
+position = Vector2(125, 0)
+scale = Vector2(0.5102041, 0.5102041)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@646" type="Sprite2D" parent="Isla20" unique_id=662007844]
+z_index = 2
+position = Vector2(275, 0)
+scale = Vector2(0.17006803, 0.17006803)
+texture = ExtResource("2_r24of")
+centered = false
+
+[node name="@Sprite2D@647" type="Sprite2D" parent="Isla20" unique_id=136437880]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-310, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@648" type="Sprite2D" parent="Isla20" unique_id=741239193]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-310, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@649" type="Sprite2D" parent="Isla20" unique_id=156311116]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-310, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@650" type="Sprite2D" parent="Isla20" unique_id=1055695220]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-310, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@651" type="Sprite2D" parent="Isla20" unique_id=263008698]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(-310, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@652" type="Line2D" parent="Isla20" unique_id=755804878]
+z_index = 3
+points = PackedVector2Array(-314, 28, -288, 28, -314, 35, -288, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@653" type="Sprite2D" parent="Isla20" unique_id=45610977]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(-301, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Sprite2D@654" type="Sprite2D" parent="Isla20" unique_id=635653332]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(292, 24)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@655" type="Sprite2D" parent="Isla20" unique_id=376033496]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(292, 88)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@656" type="Sprite2D" parent="Isla20" unique_id=730783667]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(292, 152)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@657" type="Sprite2D" parent="Isla20" unique_id=643964028]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(292, 216)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Sprite2D@658" type="Sprite2D" parent="Isla20" unique_id=585984888]
+modulate = Color(0.72, 0.78, 0.72, 1)
+z_index = -1
+position = Vector2(292, 280)
+texture = ExtResource("3_d0t7h")
+centered = false
+
+[node name="@Line2D@659" type="Line2D" parent="Isla20" unique_id=64659980]
+z_index = 3
+points = PackedVector2Array(288, 28, 314, 28, 288, 35, 314, 35)
+width = 3.0
+default_color = Color(0.7137255, 0.6039216, 0.3882353, 1)
+
+[node name="@Sprite2D@660" type="Sprite2D" parent="Isla20" unique_id=1700700142]
+modulate = Color(0.6, 0.78, 0.63, 0.85)
+z_index = 1
+position = Vector2(301, 37.699635)
+scale = Vector2(0.16849817, 0.16849817)
+texture = ExtResource("4_h6r8i")
+
+[node name="@Line2D@661" type="Line2D" parent="Isla20" unique_id=2070402152]
+z_index = 3
+points = PackedVector2Array(-321, 2, 321, 2)
+width = 3.0
+default_color = Color(0.8156863, 0.6784314, 0.40784314, 1)
+
+[node name="@Line2D@662" type="Line2D" parent="Isla20" unique_id=184870116]
+z_index = -1
+points = PackedVector2Array(-301, 40, 0, 70, 301, 40)
+width = 2.0
+default_color = Color(0.54901963, 0.5019608, 0.35686275, 1)
+
+[node name="@Line2D@663" type="Line2D" parent="Isla20" unique_id=1854172511]
+z_index = 1
+points = PackedVector2Array(-301, 32, -295, 62, -305, 96, -297, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@664" type="Polygon2D" parent="Isla20" unique_id=1808575416]
+z_index = 1
+position = Vector2(-301, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@665" type="Polygon2D" parent="Isla20" unique_id=400576106]
+z_index = 1
+position = Vector2(-301, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@666" type="Polygon2D" parent="Isla20" unique_id=1328062912]
+z_index = 1
+position = Vector2(-301, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@667" type="Polygon2D" parent="Isla20" unique_id=897572681]
+z_index = 1
+position = Vector2(-301, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Line2D@668" type="Line2D" parent="Isla20" unique_id=1802368953]
+z_index = 1
+points = PackedVector2Array(301, 32, 307, 62, 297, 96, 305, 130)
+width = 3.0
+default_color = Color(0.32156864, 0.4862745, 0.2901961, 1)
+
+[node name="@Polygon2D@669" type="Polygon2D" parent="Isla20" unique_id=435088958]
+z_index = 1
+position = Vector2(301, 49)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@670" type="Polygon2D" parent="Isla20" unique_id=1615177904]
+z_index = 1
+position = Vector2(301, 72)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="@Polygon2D@671" type="Polygon2D" parent="Isla20" unique_id=1064487813]
+z_index = 1
+position = Vector2(301, 95)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, 12, -5, 16, 2, 5, 6)
+
+[node name="@Polygon2D@672" type="Polygon2D" parent="Isla20" unique_id=1020949118]
+z_index = 1
+position = Vector2(301, 118)
+color = Color(0.45490196, 0.5764706, 0.3019608, 1)
+polygon = PackedVector2Array(0, 0, -12, -5, -16, 2, -5, 6)
+
+[node name="RioProfundo" type="Area2D" parent="." unique_id=201575549 groups=["peligros_pueblo"]]
+collision_layer = 0
+script = ExtResource("3_e7td0")
+
+[node name="@CollisionShape2D@673" type="CollisionShape2D" parent="RioProfundo" unique_id=109426443]
+position = Vector2(-6500, 810)
+shape = SubResource("RectangleShape2D_kysrp")
+
+[node name="PuntoSeguro" type="Area2D" parent="." unique_id=1314734222 groups=["checkpoints_pueblo"] instance=ExtResource("8_h6r8i")]
+position = Vector2(-2900, 420)
+collision_layer = 0
+script = ExtResource("6_h6r8i")
+reaparicion = Vector2(-2900, 355)
+
+[node name="@Area2D@674" type="Area2D" parent="." unique_id=1695312700 groups=["checkpoints_pueblo"] instance=ExtResource("8_h6r8i")]
+position = Vector2(-5700, 580)
+collision_layer = 0
+script = ExtResource("6_h6r8i")
+reaparicion = Vector2(-5700, 515)
+
+[node name="@Area2D@675" type="Area2D" parent="." unique_id=1317910105 groups=["checkpoints_pueblo"] instance=ExtResource("8_h6r8i")]
+position = Vector2(-8500, 320)
+collision_layer = 0
+script = ExtResource("6_h6r8i")
+reaparicion = Vector2(-8500, 255)
+
+[node name="Letra_za_1" type="Area2D" parent="." unique_id=353944939 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(1302, 85)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "za"
+indice = 1
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_za_0" type="Area2D" parent="." unique_id=338099272 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(127, 280)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "za"
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_hai_2" type="Area2D" parent="." unique_id=2135599849 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-1881, 550)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "hai"
+indice = 2
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_hai_0" type="Area2D" parent="." unique_id=1380427562 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-2900, 330)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "hai"
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_hai_1" type="Area2D" parent="." unique_id=573600445 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-3700, 230)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "hai"
+indice = 1
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_dehe_2" type="Area2D" parent="." unique_id=2133498601 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-6100, 330)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "dehe"
+indice = 2
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_dehe_0" type="Area2D" parent="." unique_id=1000837564 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-7300, 430)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "dehe"
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_dehe_3" type="Area2D" parent="." unique_id=1686421912 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-8500, 230)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "dehe"
+indice = 3
+vocabulario = ExtResource("9_e7td0")
+
+[node name="Letra_dehe_1" type="Area2D" parent="." unique_id=1493795257 groups=["letras_pueblo"] instance=ExtResource("7_vctid")]
+position = Vector2(-9700, 330)
+collision_layer = 0
+script = ExtResource("8_wbfdf")
+palabra_id = "dehe"
+indice = 1
+vocabulario = ExtResource("9_e7td0")
+
+[node name="@StaticBody2D@676" type="StaticBody2D" parent="." unique_id=626534639]
+position = Vector2(-11000, 0)
+
+[node name="@CollisionShape2D@677" type="CollisionShape2D" parent="@StaticBody2D@676" unique_id=1355159678]
+shape = SubResource("RectangleShape2D_r7e5x")
+
+[node name="@StaticBody2D@678" type="StaticBody2D" parent="." unique_id=2070431230]
+position = Vector2(2260, 0)
+
+[node name="@CollisionShape2D@679" type="CollisionShape2D" parent="@StaticBody2D@678" unique_id=1350118847]
+shape = SubResource("RectangleShape2D_k4j1g")

@@ -5,7 +5,18 @@
 [ext_resource type="Texture2D" uid="uid://bg3adl2ted8r1" path="res://assets/images/Tileset de Jungla con Cascadas.png" id="3_38bs4"]
 [ext_resource type="Texture2D" uid="uid://d4ebxb4qsbpfl" path="res://assets/images/Sprite sheet del pueblo desértico medieval.png" id="4_541uv"]
 [ext_resource type="PackedScene" uid="uid://boarcuv45o3ht" path="res://puerta.tscn" id="5_gw6p8"]
-[ext_resource type="Script" uid="uid://cmt12rl1jvpxy" path="res://escenas/agua.gd" id="6_c1d3h"]
+[ext_resource type="Script" path="res://escenas/peligro_pueblo.gd" id="6_c1d3h"]
+
+[ext_resource type="Script" path="res://escenas/cascadas_nivel.gd" id="10_control"]
+[ext_resource type="PackedScene" path="res://escenas/ampliacion_cascadas.tscn" id="11_ampliacion"]
+[ext_resource type="PackedScene" path="res://escenas/gema_victoria.tscn" id="12_gema"]
+[ext_resource type="PackedScene" path="res://escenas/hud_pueblo.tscn" id="13_hud"]
+[ext_resource type="PackedScene" path="res://escenas/aprendizaje_cascadas.tscn" id="14_aprender"]
+[ext_resource type="Script" path="res://escenas/vocabulario_cascadas.gd" id="15_vocabulario"]
+[ext_resource type="PackedScene" path="res://escenas/victoria_pueblo.tscn" id="16_victoria"]
+[ext_resource type="PackedScene" path="res://escenas/derrota_pueblo.tscn" id="17_derrota"]
+[ext_resource type="Script" path="res://personaje/player_pueblo.gd" id="18_movimiento"]
+[ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="barra_oscuridad"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = -352.0
@@ -8941,8 +8952,11 @@ size = Vector2(561, 20)
 size = Vector2(2870, 20)
 
 [node name="Cascadas" type="Node2D" unique_id=1906988552]
+script = ExtResource("10_control")
 
 [node name="PaisajePixeladoDeMontañasYCascadasಿನ್ನೆ" type="Sprite2D" parent="." unique_id=599358387]
+light_mask = 0
+modulate = Color(0.66, 0.76, 0.84, 1)
 position = Vector2(-17.303696, 10.99995)
 scale = Vector2(2.0315871, 2.082873)
 texture = ExtResource("1_u7o0n")
@@ -8956,6 +8970,9 @@ shape = SubResource("WorldBoundaryShape2D_35bam")
 
 [node name="Player" parent="." unique_id=1088290252 instance=ExtResource("2_c1d3h")]
 position = Vector2(1783.7458, 545.16693)
+script = ExtResource("18_movimiento")
+velocidad = 650.0
+fuerza_salto = -1000.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=649188268]
 position = Vector2(0, 29)
@@ -9031,9 +9048,49 @@ shape = SubResource("RectangleShape2D_3f7vu")
 [node name="Puerta" parent="." unique_id=1109936881 instance=ExtResource("5_gw6p8")]
 position = Vector2(-2215, 577)
 
-[node name="agua" type="Area2D" parent="." unique_id=1970384484]
+[node name="agua" type="Area2D" parent="." unique_id=1970384484 groups=["peligros_pueblo"]]
 script = ExtResource("6_c1d3h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="agua" unique_id=869222920]
 position = Vector2(184.00003, 757.84863)
 shape = SubResource("RectangleShape2D_c1d3h")
+
+[node name="Camera2D" parent="Player" index="2"]
+zoom = Vector2(0.85, 0.85)
+limit_left = -11000
+limit_right = 2200
+limit_top = -740
+limit_bottom = 740
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="Area2D" parent="Puerta" index="0"]
+monitoring = false
+
+[node name="LuzAntorcha" parent="Player" index="4"]
+energy = 0.85
+texture_scale = 2.2
+
+[node name="AmbienteNocturno" parent="Player/LuzAntorcha" index="0"]
+color = Color(0.36, 0.42, 0.54, 1)
+
+[node name="AmpliacionCascadas" parent="." instance=ExtResource("11_ampliacion")]
+
+[node name="GemaVictoria" parent="." instance=ExtResource("12_gema")]
+position = Vector2(-10600, 450)
+
+[node name="HUDPueblo" parent="." instance=ExtResource("13_hud")]
+visible = false
+
+[node name="AprendizajePueblo" parent="." instance=ExtResource("14_aprender")]
+vocabulario = ExtResource("15_vocabulario")
+
+[node name="VictoriaPueblo" parent="." instance=ExtResource("16_victoria")]
+
+[node name="DerrotaPueblo" parent="." instance=ExtResource("17_derrota")]
+
+[node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
+control_a_evitar = NodePath("../HUDPueblo/Marco")
+
+[editable path="Player"]
+[editable path="Puerta"]

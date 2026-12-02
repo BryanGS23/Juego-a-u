@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/images/pueblo/pasarela.png" id="1_madera"]
+
+[resource]
+atlas = ExtResource("1_madera")
+region = Rect2(0, 0, 294, 56)
+filter_clip = true
