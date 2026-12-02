@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/sonido_rio.mp3-212f9f6bc794cd5d4cd07d7e3f7af1
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

@@ -151,6 +151,7 @@ func _al_recoger_gema(cuerpo: CharacterBody2D) -> void:
 		return
 	victoria = true
 	_detener_partida()
+	ProgresoOscuridad.registrar_nivel_completado(&"cascadas")
 	var ambiente: CanvasModulate = $Player/LuzAntorcha/AmbienteNocturno
 	var transicion := create_tween().set_parallel(true)
 	transicion.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

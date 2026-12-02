@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/pueblito_melancolico.mp3-326bb4e4ec4048e7d7ab
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

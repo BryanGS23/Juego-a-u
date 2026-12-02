@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://escenas/hud_pueblo.tscn" id="11_hud"]
 [ext_resource type="Script" path="res://personaje/player_pueblo.gd" id="12_control"]
 [ext_resource type="PackedScene" path="res://escenas/aprendizaje_pueblo.tscn" id="13_aprendizaje"]
+[ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="barra_oscuridad"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = 7.7891846
@@ -3948,5 +3949,8 @@ z_index = 9
 [node name="HUDPueblo" parent="." instance=ExtResource("11_hud")]
 
 [node name="AprendizajePueblo" parent="." instance=ExtResource("13_aprendizaje")]
+
+[node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
+control_a_evitar = NodePath("../HUDPueblo/Marco")
 
 [editable path="Player"]
