@@ -148,7 +148,7 @@ func validar() -> void:
 	# Continuar real y ambos botones de menu/reinicio.
 	pueblo.continuar.pressed.emit()
 	await pasos(12)
-	comprobar(current_scene.scene_file_path == "res://escenas/cascadas.tscn", "Continuar incorrecto")
+	comprobar(current_scene.scene_file_path == "res://escenas/pueblo_nivel_1.tscn", "Continuar no regresa al pueblo")
 	pueblo = await cargar()
 	pueblo.reintentar.pressed.emit()
 	await pasos(12)
@@ -181,7 +181,7 @@ func validar() -> void:
 	raton.pressed = false
 	root.push_input(raton, true)
 	await pasos(12)
-	comprobar(current_scene.scene_file_path == "res://escenas/niveles.tscn", "Menu por raton no funciona")
+	comprobar(current_scene.scene_file_path == "res://escenas/pueblo_nivel_1.tscn", "Volver al pueblo por ratón no funciona")
 	print("BOTONES, TECLADO Y RATON VALIDADOS")
 	print("RESULTADO PUEBLO: ", fallos, " fallos")
 	quit(0 if fallos == 0 else 1)

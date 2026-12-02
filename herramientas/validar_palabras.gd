@@ -163,7 +163,7 @@ func validar() -> void:
 	comprobar(pueblo.aprendizaje.minijuego_abierto and paused, "No reabre la practica pendiente al reintentar")
 	pueblo.aprendizaje.get_node(pueblo.aprendizaje.CONTENIDO + "Menu").pressed.emit()
 	await pasos(12)
-	comprobar(not paused and current_scene.scene_file_path == "res://escenas/niveles.tscn", "Menu queda pausado")
+	comprobar(not paused and current_scene.scene_file_path == "res://escenas/pueblo_nivel_1.tscn", "El regreso al pueblo queda pausado o abre otra escena")
 	print("ENXE, OFO, persistencia, meta y salida al menu validados")
 	print("RESULTADO PALABRAS: ", fallos, " fallos")
 	quit(0 if fallos == 0 else 1)

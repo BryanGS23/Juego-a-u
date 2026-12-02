@@ -32,8 +32,12 @@ func comprobar_nivel_1(nivel: Node) -> void:
 	comprobar(jugador.scene_file_path == "res://personaje/player_nivel_1.tscn", "Personaje compartido por error")
 	comprobar(jugador.get_script().resource_path == "res://personaje/player_nivel_1.gd", "Controlador incorrecto del Nivel 1")
 	comprobar(jugador.exploracion_libre and jugador.velocidad_exploracion == 250.0 and jugador.impulso_salto_exploracion == 230.0, "Configuracion de exploracion incorrecta")
-	comprobar(nivel.find_children("*", "CanvasModulate", true, false).is_empty(), "Oscuridad del Nivel 2 afecta al Nivel 1")
-	comprobar(nivel.find_children("*", "PointLight2D", true, false).is_empty(), "Luces del Nivel 2 en el Nivel 1")
+	var ambiente: CanvasModulate = nivel.get_node("AmbientePuebloCentral")
+	var halo: PointLight2D = jugador.get_node("LuzPersonaje")
+	var fogata: PointLight2D = nivel.get_node("TileMapLayer/LuzFogata")
+	comprobar(ambiente.color.get_luminance() < 0.15, "El pueblo central no comienza oscuro")
+	comprobar(halo.enabled and halo.texture is GradientTexture2D, "Falta el halo radial del personaje")
+	comprobar(fogata.enabled and fogata.position == Vector2(-8, 136), "Falta la luz fija de la fogata")
 	comprobar(not nivel.has_node("GemaVictoria") and not nivel.has_node("RecorridoPueblo"), "Se mezclaron los mapas")
 	comprobar(get_nodes_in_group("peligros_pueblo").is_empty(), "Peligros del Nivel 2 siguen activos")
 	comprobar(not nivel.has_node("Navegacion"), "La interfaz superpuesta sigue visible")
@@ -52,10 +56,16 @@ func validar() -> void:
 	comprobar_nivel_1(nivel)
 	var jugador = nivel.get_node("Player")
 	var inicio: Vector2 = jugador.position
+	var halo: PointLight2D = jugador.get_node("LuzPersonaje")
+	var fogata: PointLight2D = nivel.get_node("TileMapLayer/LuzFogata")
+	var inicio_halo := halo.global_position
+	var posicion_fogata := fogata.global_position
 	Input.action_press("ui_right")
 	await pasos(12)
 	Input.action_release("ui_right")
 	comprobar(jugador.position.x > inicio.x + 35.0 and is_equal_approx(jugador.velocity.x, 250.0), "Movimiento de exploracion incorrecto")
+	comprobar(is_equal_approx(halo.global_position.x - inicio_halo.x, jugador.position.x - inicio.x), "El halo no acompaña al personaje")
+	comprobar(fogata.global_position == posicion_fogata, "La luz de la fogata se desplaza con el personaje")
 	await pasos(2)
 	var suelo: Vector2 = jugador.position
 	var sprite_inicial: Vector2 = jugador.sprite.position
@@ -65,15 +75,15 @@ func validar() -> void:
 	await pasos(7)
 	comprobar(jugador.altura_salto > 0.0 and jugador.sprite.position.y < sprite_inicial.y, "Salto visual original incorrecto")
 	comprobar(jugador.position == suelo, "El salto original altera el cuerpo fisico")
-	print("NIVEL 1: mapa diurno, personaje independiente y controles originales validados")
-	# Escape abre el selector sin interfaz superpuesta durante la partida.
+	print("PUEBLO CENTRAL: iluminación inicial, personaje y controles validados")
+	# El pueblo central conserva la exploración al pulsar Escape.
 	var escape := InputEventAction.new()
 	escape.action = "ui_cancel"
 	escape.pressed = true
 	root.push_input(escape)
 	await pasos(12)
-	var selector = current_scene
-	comprobar(selector.scene_file_path == "res://escenas/niveles.tscn", "Escape no abre el selector")
+	comprobar(current_scene == nivel, "Escape saca al jugador del pueblo central")
+	var selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel2.pressed.emit()
 	await pasos(12)
 	nivel = current_scene
@@ -86,8 +96,8 @@ func validar() -> void:
 	comprobar(nivel.derrota.visible, "Game Over del Nivel 2 no funciona")
 	nivel.derrota.get_node(nivel.BOTONES + "Menu").pressed.emit()
 	await pasos(12)
-	selector = current_scene
-	comprobar(selector.scene_file_path == "res://escenas/niveles.tscn", "No regresa al selector")
+	comprobar(current_scene.scene_file_path == "res://escenas/pueblo_nivel_1.tscn", "No regresa al pueblo central")
+	selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel1.pressed.emit()
 	await pasos(12)
 	comprobar_nivel_1(current_scene)
@@ -100,29 +110,20 @@ func validar() -> void:
 	Input.action_release("ui_right")
 	comprobar(jugador.position.x <= 2255.0, "El jugador sale por el borde derecho")
 	comprobar_nivel_1(current_scene)
-	# La puerta original sigue llevando al selector mediante contacto real.
+	# La antigua entrada automática ya no saca al jugador del pueblo.
+	nivel = current_scene
 	current_scene.get_node("Player").position = Vector2(-2300, 144)
 	await pasos(12)
-	selector = current_scene
-	comprobar(selector.scene_file_path == "res://escenas/niveles.tscn", "La puerta original no abre el selector")
+	comprobar(current_scene == nivel, "La puerta original saca al jugador del pueblo central")
+	selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel2.pressed.emit()
 	await pasos(12)
 	nivel = current_scene
 	comprobar(nivel.scene_file_path == "res://escenas/pueblo.tscn" and not nivel.muerto and not nivel.victoria, "Selector Nivel 2 no reinicia estado")
-	nivel.menu.pressed.emit()
-	await pasos(12)
-	selector = current_scene
+	selector = await cargar("res://escenas/niveles.tscn")
 	selector.volver.pressed.emit()
 	await pasos(12)
 	comprobar(current_scene.scene_file_path == "res://escenas/cascadas.tscn", "Selector de Cascadas incorrecto")
-	print("SELECTOR: Nivel 1, Nivel 2, Cascadas y puerta original validados")
-	# Regresar al Nivel 1 conserva el acceso con Escape.
-	nivel = await cargar("res://escenas/pueblo_nivel_1.tscn")
-	escape = InputEventAction.new()
-	escape.action = "ui_cancel"
-	escape.pressed = true
-	root.push_input(escape)
-	await pasos(12)
-	comprobar(current_scene.scene_file_path == "res://escenas/niveles.tscn", "Escape del Nivel 1 incorrecto")
+	print("SELECTOR: Nivel 1, Nivel 2 y Cascadas validados")
 	print("RESULTADO NIVELES: ", fallos, " fallos")
 	quit(0 if fallos == 0 else 1)

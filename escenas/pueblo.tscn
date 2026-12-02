@@ -3953,4 +3953,8 @@ z_index = 9
 [node name="BarraOscuridad" parent="." instance=ExtResource("barra_oscuridad")]
 control_a_evitar = NodePath("../HUDPueblo/Marco")
 
+[node name="Area2D" parent="Puerta" index="0"]
+escena_destino = "res://escenas/pueblo_nivel_1.tscn"
+
 [editable path="Player"]
+[editable path="Puerta"]

@@ -35,6 +35,8 @@ func _ready() -> void:
 
 
 func _colocar_barra() -> void:
+	if not is_inside_tree():
+		return
 	var ancho_pantalla := get_viewport().get_visible_rect().size.x
 	_marco.size.x = minf(ANCHO_MAXIMO, ancho_pantalla - SEPARACION_INTERFAZ * 2.0)
 	_marco.position = Vector2(floorf((ancho_pantalla - _marco.size.x) / 2.0), MARGEN_SUPERIOR)

@@ -103,7 +103,7 @@ text = "Seguir explorando"
 
 [node name="Menu" type="Button" parent="Interfaz/Pantalla/Centro/Panel/Margen/Contenido"]
 layout_mode = 2
-text = "Volver al menú"
+text = "Volver al pueblo"
 
 [node name="Notificaciones" type="CanvasLayer" parent="."]
 layer = 15
