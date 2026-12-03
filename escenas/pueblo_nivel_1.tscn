@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://escenas/vecina_pueblo.tscn" id="vecina"]
+
 [ext_resource type="Texture2D" uid="uid://dqawwwi5ge0lo" path="res://assets/Atardecer pixelado sobre montañas y desierto.png" id="1_2vyjx"]
 [ext_resource type="Texture2D" uid="uid://d4ebxb4qsbpfl" path="res://assets/images/Sprite sheet del pueblo desértico medieval.png" id="2_kx6bm"]
 [ext_resource type="PackedScene" path="res://personaje/player_nivel_1.tscn" id="3_kx6bm"]
@@ -3965,5 +3967,8 @@ escena_destino = ExtResource("destino_laberinto")
 mensaje_confirmacion = "¿Quieres entrar al Laberinto?"
 
 [node name="DialogoViaje" parent="." instance=ExtResource("dialogo_viaje")]
+
+[node name="Vecina" parent="." instance=ExtResource("vecina")]
+position = Vector2(-1710, 186)
 
 [editable path="Player"]

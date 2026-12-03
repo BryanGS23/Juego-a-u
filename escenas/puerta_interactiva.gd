@@ -4,7 +4,7 @@ extends Area2D
 @export var identificador: StringName
 @export var nombre_destino: String
 @export var escena_destino: PackedScene
-@export var mensaje_interaccion: String = "Presiona ENTER para entrar"
+@export var mensaje_interaccion: String = "Presiona E o ENTER para entrar"
 @export_multiline var mensaje_confirmacion: String
 @export var habilitada: bool = true
 

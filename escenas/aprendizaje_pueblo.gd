@@ -55,8 +55,11 @@ func _al_recoger(letra: Area2D, cuerpo: Node2D) -> void:
 	if recogidas.has(letra.clave()):
 		return
 	recogidas[letra.clave()] = true
+	var datos_letra: Dictionary = vocabulario.buscar(letra.palabra_id)
+	RespuestaJuego.recoger(str(datos_letra.letras[letra.indice]), letra.global_position)
 	letra.marcar_recogida()
 	_actualizar_hud()
+	guardar_progreso()
 	if palabra_reunida(letra.palabra_id) and not letra.palabra_id in resueltas:
 		if not letra.palabra_id in _pendientes:
 			_pendientes.append(letra.palabra_id)
@@ -175,6 +178,7 @@ func _comprobar() -> void:
 	if respuesta != _actual.respuesta and respuesta != _actual.referencia:
 		mensaje.modulate = Color(1.0, 0.85, 0.84)
 		mensaje.text = "Aún no. Pista: " + str(_actual.pista)
+		RespuestaJuego.error(mensaje)
 		entrada.grab_focus()
 		return
 	resueltas.append(str(_actual.id))
@@ -187,8 +191,11 @@ func _comprobar() -> void:
 	mensaje.text = "¡Perfecto! " + str(_actual.respuesta).to_upper() + " significa «" + str(_actual.significado) + "».\n" + str(_actual.ejemplo)
 	if _actual.referencia != _actual.respuesta:
 		mensaje.text += "\nEscritura de referencia: " + str(_actual.referencia)
+	RespuestaJuego.acierto(mensaje)
 	_actualizar_hud()
 	palabra_aprendida.emit(str(_actual.id))
+	Partida.aprender(str(_actual.referencia), str(_actual.significado))
+	guardar_progreso()
 	continuar.grab_focus()
 
 
@@ -236,6 +243,13 @@ func avisar_meta() -> void:
 
 func guardar_estado() -> Dictionary:
 	return {"letras": recogidas.keys(), "resueltas": resueltas.duplicate()}
+
+func guardar_progreso() -> void:
+	var nivel := "cascadas" if get_parent().scene_file_path.ends_with("cascadas.tscn") else "pueblo_nivel_2"
+	Partida.guardar_nivel(nivel, {
+		"posicion": get_parent().punto_reaparicion,
+		"aprendizaje": guardar_estado(),
+	})
 
 
 func cargar_estado(datos: Dictionary) -> void:

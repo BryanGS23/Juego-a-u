@@ -36,7 +36,33 @@ func _ready() -> void:
 	_volver_a_jugar.pressed.connect(_cambiar_escena.bind(scene_file_path))
 	_espera_mensaje.timeout.connect(_mensaje.set_text.bind(""))
 	_crear_tablillas()
+	_restaurar_partida()
 	_actualizar_contadores()
+	if parejas_encontradas == catalogo.entradas.size():
+		_completar_memorama()
+
+func _restaurar_partida() -> void:
+	var datos := Partida.estado_nivel("memorama")
+	var parejas: Variant = datos.get("parejas", [])
+	if not parejas is Array:
+		return
+	var ids: Array[StringName] = []
+	for entrada in catalogo.entradas:
+		if str(entrada.identificador) in parejas:
+			ids.append(entrada.identificador)
+	for tablilla in _tablero.get_children():
+		if tablilla.entrada.identificador in ids:
+			tablilla.restaurar_emparejada()
+	parejas_encontradas = ids.size()
+	intentos = maxi(parejas_encontradas, int(datos.get("intentos", 0)))
+
+func _guardar_partida() -> void:
+	var parejas: Array[String] = []
+	for tablilla in _tablero.get_children():
+		var id := str(tablilla.entrada.identificador)
+		if tablilla.estado == TablillaMemorama.Estado.EMPAREJADA and not id in parejas:
+			parejas.append(id)
+	Partida.guardar_nivel("memorama", {"parejas": parejas, "intentos": intentos})
 
 
 func _crear_tablillas() -> void:
@@ -78,11 +104,16 @@ func _comparar(primera: TablillaMemorama, segunda: TablillaMemorama) -> void:
 		parejas_encontradas += 1
 		_actualizar_contadores()
 		_mostrar_mensaje("¡Correcto! %s — %s" % [primera.entrada.nombre_espanol, primera.entrada.palabra_hnahnu])
+		RespuestaJuego.acierto(_mensaje)
+		Partida.aprender(primera.entrada.palabra_hnahnu, primera.entrada.nombre_espanol)
+		_guardar_partida()
 		if parejas_encontradas == catalogo.entradas.size():
 			_completar_memorama()
 		return
 
 	_mostrar_mensaje("Inténtalo nuevamente")
+	RespuestaJuego.error(_mensaje)
+	_guardar_partida()
 	_espera.start(espera_error)
 	await _espera.timeout
 	# Ambas cartas usan la misma duración y empiezan el giro en el mismo fotograma.
@@ -124,6 +155,8 @@ func _cambiar_escena(ruta: String) -> void:
 	if _cambiando_escena:
 		return
 	_cambiando_escena = true
+	if ruta == scene_file_path:
+		Partida.reiniciar_nivel("memorama")
 	var resultado := get_tree().change_scene_to_file(ruta)
 	if resultado != OK:
 		_cambiando_escena = false

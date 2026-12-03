@@ -51,7 +51,11 @@ func comprobar_nivel_1(nivel: Node) -> void:
 
 
 func validar() -> void:
-	comprobar(ProjectSettings.get_setting("application/run/main_scene") == "res://escenas/pueblo_nivel_1.tscn", "F5 no inicia Nivel 1")
+	comprobar(ProjectSettings.get_setting("application/run/main_scene") == "res://escenas/menu_inicio.tscn", "F5 no inicia el menu de partidas")
+	var menu_inicial = await cargar("res://escenas/menu_principal.tscn")
+	menu_inicial.pueblo.pressed.emit()
+	await pasos(12)
+	comprobar_nivel_1(current_scene)
 	var nivel = await cargar("res://escenas/pueblo_nivel_1.tscn")
 	comprobar_nivel_1(nivel)
 	var jugador = nivel.get_node("Player")
@@ -76,13 +80,13 @@ func validar() -> void:
 	comprobar(jugador.altura_salto > 0.0 and jugador.sprite.position.y < sprite_inicial.y, "Salto visual original incorrecto")
 	comprobar(jugador.position == suelo, "El salto original altera el cuerpo fisico")
 	print("PUEBLO CENTRAL: iluminación inicial, personaje y controles validados")
-	# El pueblo central conserva la exploración al pulsar Escape.
+	# Escape permite volver al menu sin perder el progreso de la aventura.
 	var escape := InputEventAction.new()
 	escape.action = "ui_cancel"
 	escape.pressed = true
 	root.push_input(escape)
 	await pasos(12)
-	comprobar(current_scene == nivel, "Escape saca al jugador del pueblo central")
+	comprobar(current_scene.scene_file_path == "res://escenas/menu_principal.tscn", "Escape no abre el menu del pueblo")
 	var selector = await cargar("res://escenas/niveles.tscn")
 	selector.nivel2.pressed.emit()
 	await pasos(12)

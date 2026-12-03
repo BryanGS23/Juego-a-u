@@ -13,7 +13,7 @@ func _physics_process(_delta: float) -> void:
 		"ui_left",
 		"ui_right",
 		"ui_up",
-        "ui_down"
+		"ui_down"
 	)
 
 	# Movimiento libre sin gravedad

@@ -12,7 +12,7 @@ func reiniciar_nivel() -> void:
 	cambiar_escena("res://escenas/cascadas.tscn")
 
 func ir_menu() -> void:
-	cambiar_escena("res://escenas/pueblo_nivel_1.tscn")
+	cambiar_escena("res://escenas/menu_principal.tscn")
 
 func cambiar_escena(ruta: String) -> void:
 	var resultado = get_tree().change_scene_to_file(ruta)

@@ -54,6 +54,12 @@ func marcar_emparejada() -> void:
 		estado = Estado.EMPAREJADA
 		_marco.show()
 
+func restaurar_emparejada() -> void:
+	estado = Estado.EMPAREJADA
+	disabled = true
+	_mostrar_cara(true)
+	_marco.show()
+
 
 func _al_pulsar() -> void:
 	if estado == Estado.OCULTA and entrada != null:

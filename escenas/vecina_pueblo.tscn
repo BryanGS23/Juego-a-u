@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://escenas/vecina_pueblo.gd" id="1_vecina"]
+[ext_resource type="Texture2D" path="res://assets/personajes/rosa_caminata.png" id="2_sprite"]
+[ext_resource type="Texture2D" path="res://personaje/degradado_luz.tres" id="3_luz"]
+
+[node name="Vecina" type="Node2D"]
+z_index = 4
+script = ExtResource("1_vecina")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -57)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("2_sprite")
+hframes = 4
+
+[node name="LuzCalida" type="PointLight2D" parent="."]
+position = Vector2(0, -50)
+color = Color(1, 0.86, 0.65, 1)
+energy = 0.65
+texture = ExtResource("3_luz")
+texture_scale = 0.6
+
+[node name="Saludo" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -151.0
+offset_right = 90.0
+offset_bottom = -122.0
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.05, 0.15, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Rosa"
+horizontal_alignment = 1

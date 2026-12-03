@@ -11,6 +11,7 @@ const CONTENIDO = "DialogoViaje/Confirmacion/Centro/Panel/Margen/Contenido/"
 @onready var _mensaje: Label = get_node(CONTENIDO + "Mensaje")
 @onready var _entrar: Button = get_node(CONTENIDO + "Opciones/Entrar")
 @onready var _cancelar: Button = get_node(CONTENIDO + "Opciones/Cancelar")
+@onready var _vecina = $Vecina
 
 var _puerta_elegida: PuertaInteractiva
 var _esperando_soltar_enter: bool = false
@@ -20,14 +21,27 @@ var _viajando: bool = false
 func _ready() -> void:
 	_entrar.pressed.connect(_confirmar_viaje)
 	_cancelar.pressed.connect(_cerrar_dialogo)
+	var guardado := Partida.estado_nivel("pueblo_central")
+	var posicion: Variant = guardado.get("posicion", _jugador.position)
+	if posicion is Vector2 and posicion.is_finite():
+		_jugador.position = Vector2(
+			clampf(posicion.x, _jugador.limites_horizontales.x, _jugador.limites_horizontales.y),
+			clampf(posicion.y, _jugador.limites_verticales.x, _jugador.limites_verticales.y)
+		)
 
 
 func _physics_process(_delta: float) -> void:
-	if not _dialogo.visible and not _viajando:
+	if _vecina.hablando:
+		_indicador.hide()
+		return
+	if not _dialogo.visible and not _viajando and not _vecina.hablando:
 		_actualizar_indicador()
 
 
 func _input(evento: InputEvent) -> void:
+	if _vecina.hablando:
+		_vecina.atender_entrada(evento)
+		return
 	if _dialogo.visible:
 		if _esperando_soltar_enter and evento.is_action_released("interactuar"):
 			_esperando_soltar_enter = false
@@ -39,8 +53,18 @@ func _input(evento: InputEvent) -> void:
 			_cerrar_dialogo()
 		return
 
+	if not _viajando and evento.is_action_pressed("ui_cancel"):
+		Partida.guardar_nivel("pueblo_central", {"posicion": _jugador.position})
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://escenas/menu_principal.tscn")
+		return
 	if not _viajando and evento.is_action_pressed("interactuar"):
 		_actualizar_indicador()
+		if _vecina.disponible() and _indicador.text == "E · Hablar con Rosa":
+			get_viewport().set_input_as_handled()
+			_indicador.hide()
+			_vecina.abrir_conversacion()
+			return
 		if _puerta_elegida != null:
 			get_viewport().set_input_as_handled()
 			_abrir_dialogo()
@@ -57,6 +81,11 @@ func _actualizar_indicador() -> void:
 		if distancia < distancia_minima:
 			distancia_minima = distancia
 			_puerta_elegida = puerta
+	if _vecina.disponible() and _jugador.global_position.distance_squared_to(_vecina.global_position) < distancia_minima:
+		_puerta_elegida = null
+		_indicador.text = "E · Hablar con Rosa"
+		_indicador.show()
+		return
 
 	_indicador.visible = _puerta_elegida != null
 	if _puerta_elegida != null:
@@ -89,6 +118,7 @@ func _confirmar_viaje() -> void:
 		return
 
 	_viajando = true
+	Partida.guardar_nivel("pueblo_central", {"posicion": _jugador.position})
 	var identificador := _puerta_elegida.identificador
 	var resultado := get_tree().change_scene_to_packed(_puerta_elegida.escena_destino)
 	if resultado != OK:

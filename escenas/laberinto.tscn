@@ -1,5 +1,8 @@
 [gd_scene format=4 uid="uid://cn0bjq0co02ct"]
 
+[ext_resource type="Script" path="res://escenas/reto_laberinto.gd" id="3_reto"]
+[ext_resource type="PackedScene" path="res://escenas/salida_laberinto.tscn" id="4_salida"]
+
 [ext_resource type="Texture2D" uid="uid://d21221t43odqh" path="res://assets/Fondo de mazmorra rocosa con brotes.png" id="1_gdhf0"]
 [ext_resource type="Texture2D" uid="uid://db5coujb35cdy" path="res://assets/images/Conjunto de baldosas de piedra para laberinto.png" id="1_uvbto"]
 [ext_resource type="PackedScene" uid="uid://dh2m7g7jickq5" path="res://personaje/personaje laberinto.tscn" id="2_jp1at"]
@@ -8985,6 +8988,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_jp1at")
 
 [node name="Laberinto" type="Node2D" unique_id=1097137964]
+script = ExtResource("3_reto")
 
 [node name="FondoDeMazmorraRocosaConBrotes" type="Sprite2D" parent="." unique_id=1485953368]
 position = Vector2(3251.5, 799.75)
@@ -8996,7 +9000,11 @@ tile_map_data = PackedByteArray("AAAAAP//AAAzAAcAAAAAAAAAAAAzAAgAAAAAAAEAAAAzAAk
 tile_set = SubResource("TileSet_35bam")
 
 [node name="JugadorLaberinto" parent="." unique_id=494015642 instance=ExtResource("2_jp1at")]
+z_index = 2
 position = Vector2(4541, 628)
+
+[node name="PuertaRegreso" parent="." instance=ExtResource("4_salida")]
+position = Vector2(3229, 820)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1058355835]
 color = Color(0.23248088, 0.23248091, 0.23248091, 1)

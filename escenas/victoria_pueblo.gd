@@ -35,6 +35,10 @@ func _ready() -> void:
 	for peligro in get_tree().get_nodes_in_group("peligros_pueblo"):
 		if is_ancestor_of(peligro):
 			peligro.contacto.connect(morir)
+	if not get_tree().has_meta(REAPARICION_PENDIENTE):
+		var guardado := Partida.estado_nivel("pueblo_nivel_2")
+		if not guardado.is_empty() and guardado.get("posicion") is Vector2 and guardado.get("aprendizaje") is Dictionary:
+			get_tree().set_meta(REAPARICION_PENDIENTE, guardado)
 	if get_tree().has_meta(REAPARICION_PENDIENTE):
 		var estado: Variant = get_tree().get_meta(REAPARICION_PENDIENTE)
 		get_tree().remove_meta(REAPARICION_PENDIENTE)
@@ -62,6 +66,7 @@ func _al_checkpoint(punto: Area2D, cuerpo: Node2D) -> void:
 		return
 	punto_reaparicion = punto.reaparicion
 	punto.marcar_activado()
+	aprendizaje.guardar_progreso()
 	if aprendizaje.todas_completadas():
 		$HUDPueblo/Marco/Margen/Contenido/Objetivo.text = "¡Ya aprendiste las tres! Recupera la gema."
 	else:
@@ -182,6 +187,8 @@ func _reintentar() -> void:
 	if _cambiando:
 		return
 	_cambiando = true
+	if not muerto:
+		Partida.reiniciar_nivel("pueblo_nivel_2")
 	if muerto:
 		get_tree().set_meta(REAPARICION_PENDIENTE, {
 			"posicion": punto_reaparicion,
