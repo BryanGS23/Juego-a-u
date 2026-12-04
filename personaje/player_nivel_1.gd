@@ -16,9 +16,14 @@ var gravedad: float = 980.0
 var altura_salto: float = 0.0
 var velocidad_salto: float = 0.0
 var posicion_sprite: Vector2
+var sonido_salto: AudioStreamPlayer
 
 func _ready() -> void:
+	sonido_salto = preload("res://personaje/sonido_salto.gd").new()
+	add_child(sonido_salto)
 	posicion_sprite = sprite.position
+	reproducir_animacion("idle")
+	animacion.advance(0.0)
 	if exploracion_libre:
 		motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
@@ -30,8 +35,9 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravedad * delta
 
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
 		velocity.y = fuerza_salto
+		sonido_salto.play()
 
 	var direccion := Input.get_axis("ui_left", "ui_right")
 	velocity.x = direccion * velocidad
@@ -45,11 +51,6 @@ func _physics_process(delta: float) -> void:
 
 func mover_exploracion(delta: float) -> void:
 	var direccion := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	var teclado := Vector2(
-		float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
-	)
-	direccion = (direccion + teclado).limit_length(1.0)
 	velocity = direccion * velocidad_exploracion
 
 	if direccion.x != 0:
@@ -62,6 +63,7 @@ func mover_exploracion(delta: float) -> void:
 	# La altura del salto es independiente del suelo y de la camara.
 	if Input.is_action_just_pressed("ui_accept") and altura_salto <= 0.0:
 		velocidad_salto = impulso_salto_exploracion
+		sonido_salto.play()
 	if altura_salto > 0.0 or velocidad_salto > 0.0:
 		altura_salto = maxf(0.0, altura_salto + velocidad_salto * delta - 0.5 * gravedad * delta * delta)
 		velocidad_salto -= gravedad * delta

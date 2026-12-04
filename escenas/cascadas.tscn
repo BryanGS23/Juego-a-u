@@ -15,8 +15,11 @@
 [ext_resource type="Script" path="res://escenas/vocabulario_cascadas.gd" id="15_vocabulario"]
 [ext_resource type="PackedScene" path="res://escenas/victoria_pueblo.tscn" id="16_victoria"]
 [ext_resource type="PackedScene" path="res://escenas/derrota_pueblo.tscn" id="17_derrota"]
-[ext_resource type="Script" path="res://personaje/player_pueblo.gd" id="18_movimiento"]
+[ext_resource type="Script" path="res://personaje/player_cascadas.gd" id="18_movimiento"]
 [ext_resource type="PackedScene" path="res://interfaz/barra_oscuridad.tscn" id="barra_oscuridad"]
+
+[sub_resource type="RectangleShape2D" id="FormaJugadorCascadas"]
+size = Vector2(52, 80)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = -352.0
@@ -8955,7 +8958,7 @@ size = Vector2(2870, 20)
 script = ExtResource("10_control")
 
 [node name="PaisajePixeladoDeMontañasYCascadasಿನ್ನೆ" type="Sprite2D" parent="." unique_id=599358387]
-light_mask = 0
+light_mask = 1
 modulate = Color(0.66, 0.76, 0.84, 1)
 position = Vector2(-17.303696, 10.99995)
 scale = Vector2(2.0315871, 2.082873)
@@ -8982,27 +8985,27 @@ tile_set = SubResource("TileSet_35bam")
 [node name="StaticBody2D" type="StaticBody2D" parent="TileMapLayer" unique_id=1762447583]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=1752008248]
-position = Vector2(-1404, 146.58276)
+position = Vector2(-1404, 115.41724)
 shape = SubResource("RectangleShape2D_35bam")
 one_way_collision = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=952721131]
-position = Vector2(-733, 57.43289)
+position = Vector2(-733, 21.567108)
 shape = SubResource("RectangleShape2D_sd7ao")
 one_way_collision = true
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=1268264534]
-position = Vector2(-308.128, 382.70743)
+position = Vector2(-308.128, 363.29257)
 shape = SubResource("RectangleShape2D_fsv8y")
 one_way_collision = true
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=979443924]
-position = Vector2(645, 113.105316)
+position = Vector2(645, 81.894684)
 shape = SubResource("RectangleShape2D_gsjd5")
 one_way_collision = true
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=174993559]
-position = Vector2(572, 478)
+position = Vector2(572, 454.64267)
 shape = SubResource("RectangleShape2D_0hpfi")
 one_way_collision = true
 
@@ -9028,7 +9031,7 @@ position = Vector2(-1059, 707)
 shape = SubResource("RectangleShape2D_pknhf")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=783793818]
-position = Vector2(1213.5, 156.41028)
+position = Vector2(1213.5, 126)
 shape = SubResource("RectangleShape2D_x2oa8")
 one_way_collision = true
 
@@ -9064,11 +9067,15 @@ limit_bottom = 740
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
+[node name="CollisionShape2D" parent="Player" index="1"]
+position = Vector2(0, 10.5)
+shape = SubResource("FormaJugadorCascadas")
+
 [node name="Area2D" parent="Puerta" index="0"]
 monitoring = false
 
 [node name="LuzAntorcha" parent="Player" index="4"]
-energy = 0.85
+energy = 1.05
 texture_scale = 2.2
 
 [node name="AmbienteNocturno" parent="Player/LuzAntorcha" index="0"]

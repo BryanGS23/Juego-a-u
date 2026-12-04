@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://interfaz/victoria_mundo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images/gema_victoria.svg" id="2_gema"]
+
+[sub_resource type="StyleBoxFlat" id="Marco"]
+bg_color = Color(0.025, 0.12, 0.14, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.94, 0.78, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0.06, 0.04, 0.01, 0.25)
+shadow_size = 16
+
+[sub_resource type="Gradient" id="Colores"]
+colors = PackedColorArray(1, 0.81, 0.32, 1, 0.4, 1, 0.8, 0)
+
+[sub_resource type="CanvasItemMaterial" id="SinOscuridad"]
+light_mode = 1
+
+[node name="VictoriaMundo" type="CanvasLayer"]
+visible = false
+layer = 60
+script = ExtResource("1_script")
+
+[node name="Pantalla" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Brillo" type="ColorRect" parent="Pantalla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.83, 0.42, 0.08)
+mouse_filter = 2
+
+[node name="Particulas" type="CPUParticles2D" parent="Pantalla"]
+material = SubResource("SinOscuridad")
+emitting = false
+amount = 44
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(310, 170)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -8)
+initial_velocity_min = 15.0
+initial_velocity_max = 40.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color_ramp = SubResource("Colores")
+
+[node name="Centro" type="CenterContainer" parent="Pantalla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+
+[node name="Panel" type="PanelContainer" parent="Pantalla/Centro"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Marco")
+
+[node name="Margen" type="MarginContainer" parent="Pantalla/Centro/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Contenido" type="VBoxContainer" parent="Pantalla/Centro/Panel/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Gema" type="TextureRect" parent="Pantalla/Centro/Panel/Margen/Contenido"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+texture = ExtResource("2_gema")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titulo" type="Label" parent="Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.49, 1)
+theme_override_font_sizes/font_size = 32
+text = "¡EL PUEBLO RECUPERÓ LA LUZ!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Mensaje" type="Label" parent="Pantalla/Centro/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 1, 0.94, 1)
+theme_override_font_sizes/font_size = 21
+text = "Completaste los desafíos y disipaste la oscuridad.\n¡Gracias por devolver la luz a la comunidad!"
+horizontal_alignment = 1
+autowrap_mode = 2

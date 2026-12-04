@@ -31,7 +31,7 @@ func comprobar_nivel_1(nivel: Node) -> void:
 	var jugador = nivel.get_node("Player")
 	comprobar(jugador.scene_file_path == "res://personaje/player_nivel_1.tscn", "Personaje compartido por error")
 	comprobar(jugador.get_script().resource_path == "res://personaje/player_nivel_1.gd", "Controlador incorrecto del Nivel 1")
-	comprobar(jugador.exploracion_libre and jugador.velocidad_exploracion == 250.0 and jugador.impulso_salto_exploracion == 230.0, "Configuracion de exploracion incorrecta")
+	comprobar(jugador.exploracion_libre and jugador.velocidad_exploracion == 295.0 and jugador.impulso_salto_exploracion == 255.0, "Configuracion de exploracion incorrecta")
 	var ambiente: CanvasModulate = nivel.get_node("AmbientePuebloCentral")
 	var halo: PointLight2D = jugador.get_node("LuzPersonaje")
 	var fogata: PointLight2D = nivel.get_node("TileMapLayer/LuzFogata")
@@ -51,6 +51,7 @@ func comprobar_nivel_1(nivel: Node) -> void:
 
 
 func validar() -> void:
+	root.get_node("ProgresoOscuridad/Preferencias").introduccion_vista = true
 	comprobar(ProjectSettings.get_setting("application/run/main_scene") == "res://escenas/pueblo_nivel_1.tscn", "F5 no inicia Nivel 1")
 	var nivel = await cargar("res://escenas/pueblo_nivel_1.tscn")
 	comprobar_nivel_1(nivel)
@@ -63,7 +64,7 @@ func validar() -> void:
 	Input.action_press("ui_right")
 	await pasos(12)
 	Input.action_release("ui_right")
-	comprobar(jugador.position.x > inicio.x + 35.0 and is_equal_approx(jugador.velocity.x, 250.0), "Movimiento de exploracion incorrecto")
+	comprobar(jugador.position.x > inicio.x + 35.0 and is_equal_approx(jugador.velocity.x, 295.0), "Movimiento de exploracion incorrecto")
 	comprobar(is_equal_approx(halo.global_position.x - inicio_halo.x, jugador.position.x - inicio.x), "El halo no acompaña al personaje")
 	comprobar(fogata.global_position == posicion_fogata, "La luz de la fogata se desplaza con el personaje")
 	await pasos(2)

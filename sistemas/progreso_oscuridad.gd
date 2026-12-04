@@ -1,6 +1,16 @@
 extends Node
 
 signal progreso_actualizado(oscuridad_anterior: float, oscuridad_actual: float, luz_recuperada: float)
+signal cuaderno_actualizado
+
+var palabras_aprendidas: Dictionary = {}
+
+
+func registrar_palabra(palabra: String, significado: String) -> void:
+	if palabras_aprendidas.has(palabra):
+		return
+	palabras_aprendidas[palabra] = significado
+	cuaderno_actualizado.emit()
 
 const OSCURIDAD_INICIAL: float = 100.0
 
@@ -47,6 +57,8 @@ func registrar_nivel_completado(id_nivel: StringName) -> bool:
 
 
 func reiniciar_progreso() -> void:
+	palabras_aprendidas.clear()
+	cuaderno_actualizado.emit()
 	var anterior := _oscuridad_actual
 	_niveles_completados.clear()
 	_oscuridad_actual = OSCURIDAD_INICIAL

@@ -48,6 +48,7 @@ func tecla(codigo: int, caracter: int = 0) -> void:
 	await pasos(1)
 
 func validar() -> void:
+	root.get_node("ProgresoOscuridad/Preferencias").introduccion_vista = true
 	var pueblo = await cargar()
 	var practica = pueblo.aprendizaje
 	comprobar(get_nodes_in_group("letras_pueblo").size() == 10, "No hay diez letras")
@@ -144,6 +145,7 @@ func validar() -> void:
 	pueblo.jugador.position = Vector2(10980, 156)
 	await pasos(8)
 	comprobar(pueblo.victoria, "No desbloquea la meta con las tres palabras")
+	comprobar(root.get_node("ProgresoOscuridad").palabras_aprendidas.has("ugi") and root.get_node("ProgresoOscuridad").palabras_aprendidas.has("e̱nxe̱") and root.get_node("ProgresoOscuridad").palabras_aprendidas.has("ofo"), "Cuaderno incompleto tras aprender las tres palabras")
 	await pasos(220)
 	comprobar(pueblo.panel.visible, "No aparece victoria")
 	pueblo.reintentar.pressed.emit()

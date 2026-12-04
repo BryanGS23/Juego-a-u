@@ -17,6 +17,9 @@ var _primera: TablillaMemorama
 var _procesando_seleccion: bool = false
 var _cambiando_escena: bool = false
 var _victoria: bool = false
+var sonido_acierto: AudioStreamPlayer
+var sonido_error: AudioStreamPlayer
+var sonido_victoria: AudioStreamPlayer
 
 @onready var _tablero: GridContainer = %Tablero
 @onready var _parejas: Label = %Parejas
@@ -30,6 +33,12 @@ var _victoria: bool = false
 
 
 func _ready() -> void:
+	sonido_victoria = preload("res://interfaz/sonido_victoria.gd").new()
+	add_child(sonido_victoria)
+	sonido_error = preload("res://interfaz/sonido_error.gd").new()
+	add_child(sonido_error)
+	sonido_acierto = preload("res://interfaz/sonido_acierto.gd").new()
+	add_child(sonido_acierto)
 	%Reiniciar.pressed.connect(_cambiar_escena.bind(scene_file_path))
 	%Volver.pressed.connect(_cambiar_escena.bind(PUEBLO_CENTRAL))
 	_continuar.pressed.connect(_cambiar_escena.bind(PUEBLO_CENTRAL))
@@ -76,6 +85,8 @@ func _comparar(primera: TablillaMemorama, segunda: TablillaMemorama) -> void:
 		primera.marcar_emparejada()
 		segunda.marcar_emparejada()
 		parejas_encontradas += 1
+		sonido_acierto.play()
+		ProgresoOscuridad.registrar_palabra(primera.entrada.palabra_hnahnu, primera.entrada.nombre_espanol.to_lower())
 		_actualizar_contadores()
 		_mostrar_mensaje("¡Correcto! %s — %s" % [primera.entrada.nombre_espanol, primera.entrada.palabra_hnahnu])
 		if parejas_encontradas == catalogo.entradas.size():
@@ -83,6 +94,7 @@ func _comparar(primera: TablillaMemorama, segunda: TablillaMemorama) -> void:
 		return
 
 	_mostrar_mensaje("Inténtalo nuevamente")
+	sonido_error.play()
 	_espera.start(espera_error)
 	await _espera.timeout
 	# Ambas cartas usan la misma duración y empiezan el giro en el mismo fotograma.
@@ -117,6 +129,7 @@ func _mostrar_victoria() -> void:
 	var mensaje: Label = _panel_victoria.get_node(CONTENIDO_VICTORIA + "Mensaje")
 	mensaje.text = "Encontraste todas las parejas.\nIntentos: %d" % intentos
 	_panel_victoria.mostrar()
+	sonido_victoria.reproducir()
 	_continuar.grab_focus()
 
 

@@ -1,6 +1,28 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://sistemas/progreso_oscuridad.gd" id="1_progreso"]
+[ext_resource type="PackedScene" path="res://interfaz/victoria_mundo.tscn" id="2_victoria"]
+[ext_resource type="PackedScene" path="res://interfaz/pausa.tscn" id="3_pausa"]
+[ext_resource type="Script" path="res://sistemas/preferencias.gd" id="4_preferencias"]
+[ext_resource type="Script" path="res://interfaz/centro_pueblo.gd" id="5_ajustes"]
+[ext_resource type="Script" path="res://interfaz/sonido_entrada.gd" id="6_entrada"]
 
 [node name="ProgresoOscuridad" type="Node"]
 script = ExtResource("1_progreso")
+
+[node name="VictoriaMundo" parent="." instance=ExtResource("2_victoria")]
+
+[node name="Pausa" parent="." instance=ExtResource("3_pausa")]
+
+[node name="Preferencias" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("4_preferencias")
+
+[node name="AjustesNiveles" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("5_ajustes")
+solo_ajustes = true
+
+[node name="SonidoEntrada" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+script = ExtResource("6_entrada")

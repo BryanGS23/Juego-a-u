@@ -57,6 +57,7 @@ func saltar(destino: Vector2) -> bool:
 	print("SIN LLEGAR ",jugador.position," destino ",destino)
 	return false
 func probar() -> void:
+	root.get_node("ProgresoOscuridad/Preferencias").introduccion_vista = true
 	nivel=load("res://escenas/cascadas.tscn").instantiate()
 	root.add_child(nivel)
 	current_scene=nivel
@@ -65,6 +66,8 @@ func probar() -> void:
 		await paso()
 	verificar(jugador.is_on_floor(),"Inicio seguro")
 	verificar(get_nodes_in_group("fondos_cascadas").size() == 3, "Tres fondos separados del plano jugable")
+	for fondo in get_nodes_in_group("fondos_cascadas"):
+		verificar(fondo.light_mask & jugador.get_node("LuzAntorcha").range_item_cull_mask != 0, "Paisaje recibe la luz del personaje")
 	for punto in get_nodes_in_group("checkpoints_pueblo"):
 		var farol: Sprite2D = punto.get_node("Farol")
 		verificar(absf(farol.position.y + farol.texture.get_height() * farol.scale.y / 2) < 1, "Farol apoyado en la plataforma")
@@ -91,6 +94,7 @@ func probar() -> void:
 	verificar(recorrible,"Ampliacion completa")
 	if recorrible:
 		verificar(nivel.aprendizaje.resueltas == ["za", "hai", "dehe"],"Nueve letras y tres palabras nuevas durante el recorrido")
+		verificar(root.get_node("ProgresoOscuridad").palabras_aprendidas.has("za") and root.get_node("ProgresoOscuridad").palabras_aprendidas.has("hai") and root.get_node("ProgresoOscuridad").palabras_aprendidas.has("dehe"), "Cuaderno registra las palabras de naturaleza")
 		verificar(await saltar(Vector2(-10600,520)),"Llegada al santuario")
 		for i in range(450):
 			await paso()

@@ -4,7 +4,7 @@
 
 [sub_resource type="RectangleShape2D" id="AreaDeteccion"]
 resource_local_to_scene = true
-size = Vector2(112, 72)
+size = Vector2(144, 160)
 
 [node name="PuertaInteractiva" type="Area2D"]
 collision_layer = 0
@@ -12,4 +12,5 @@ monitorable = false
 script = ExtResource("1_puerta")
 
 [node name="AreaDeteccion" type="CollisionShape2D" parent="."]
+position = Vector2(0, 46)
 shape = SubResource("AreaDeteccion")

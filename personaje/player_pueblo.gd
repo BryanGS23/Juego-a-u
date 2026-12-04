@@ -15,12 +15,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravedad * delta
 	if is_on_floor() and (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or _salto_teclado):
 		velocity.y = fuerza_salto
+		sonido_salto.play()
 	_salto_teclado = false
 	var direccion := Input.get_axis("ui_left", "ui_right")
-	if Input.is_physical_key_pressed(KEY_A):
-		direccion = -1.0
-	elif Input.is_physical_key_pressed(KEY_D):
-		direccion = 1.0
 	velocity.x = direccion * velocidad
 	if direccion != 0.0:
 		sprite.flip_h = direccion < 0.0

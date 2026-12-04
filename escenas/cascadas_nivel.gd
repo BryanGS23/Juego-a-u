@@ -5,6 +5,8 @@ signal muerte_activada
 
 var victoria: bool = false
 var muerto: bool = false
+var sonido_error: AudioStreamPlayer
+var sonido_victoria: AudioStreamPlayer
 var _cambiando: bool = false
 
 const BOTONES = "Pantalla/Centro/Panel/Margen/Contenido/Botones/"
@@ -24,6 +26,10 @@ var punto_reaparicion: Vector2 = INICIO
 
 
 func _ready() -> void:
+	sonido_victoria = preload("res://interfaz/sonido_victoria.gd").new()
+	add_child(sonido_victoria)
+	sonido_error = preload("res://interfaz/sonido_error.gd").new()
+	add_child(sonido_error)
 	get_child(0).add_to_group("fondos_cascadas")
 	gema.recogida.connect(_al_recoger_gema)
 	panel.get_node("Pantalla/Centro/Panel/Margen/Contenido/Mensaje").text = "¡Aprendiste las palabras y devolviste la luz a las cascadas!"
@@ -133,6 +139,7 @@ func morir(cuerpo: Node2D) -> void:
 	if cuerpo != jugador or muerto or victoria or aprendizaje.minijuego_abierto:
 		return
 	muerto = true
+	sonido_error.play()
 	_detener_partida()
 	gema.set_deferred("monitoring", false)
 	jugador.animacion.pause()
@@ -169,6 +176,7 @@ func _al_recoger_gema(cuerpo: CharacterBody2D) -> void:
 	await transicion.finished
 	await get_tree().create_timer(0.25).timeout
 	panel.mostrar()
+	sonido_victoria.reproducir()
 	reintentar.grab_focus()
 	victoria_completada.emit()
 

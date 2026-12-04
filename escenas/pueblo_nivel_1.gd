@@ -3,6 +3,7 @@ extends Node2D
 
 const PuertaInteractiva = preload("res://escenas/puerta_interactiva.gd")
 const CONTENIDO = "DialogoViaje/Confirmacion/Centro/Panel/Margen/Contenido/"
+const META_POSICION_REGRESO: StringName = &"pueblo_central_posicion_regreso"
 
 @onready var _jugador: CharacterBody2D = $Player
 @onready var _puertas: Node2D = $Puertas
@@ -18,8 +19,23 @@ var _viajando: bool = false
 
 
 func _ready() -> void:
+	var arbol := get_tree()
+	if arbol.has_meta(META_POSICION_REGRESO):
+		_jugador.position = arbol.get_meta(META_POSICION_REGRESO)
+		arbol.remove_meta(META_POSICION_REGRESO)
 	_entrar.pressed.connect(_confirmar_viaje)
 	_cancelar.pressed.connect(_cerrar_dialogo)
+	_indicador.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	get_viewport().size_changed.connect(_colocar_indicador)
+	_colocar_indicador.call_deferred()
+
+
+func _colocar_indicador() -> void:
+	var ancho := minf(640.0, get_viewport().get_visible_rect().size.x - 32.0)
+	_indicador.offset_left = -ancho / 2.0
+	_indicador.offset_right = ancho / 2.0
+	_indicador.offset_top = -166.0
+	_indicador.offset_bottom = -66.0
 
 
 func _physics_process(_delta: float) -> void:
@@ -60,7 +76,11 @@ func _actualizar_indicador() -> void:
 
 	_indicador.visible = _puerta_elegida != null
 	if _puerta_elegida != null:
-		_indicador.text = _puerta_elegida.mensaje_interaccion
+		var id := _puerta_elegida.identificador
+		if id == &"roca_del_alba":
+			id = &"pueblo_nivel_2"
+		var estado := "Completado · puedes repetir" if ProgresoOscuridad.nivel_completado(id) else "Pendiente"
+		_indicador.text = _puerta_elegida.nombre_destino + " · " + estado + "\n" + _puerta_elegida.mensaje_interaccion
 
 
 func _abrir_dialogo() -> void:
@@ -90,8 +110,12 @@ func _confirmar_viaje() -> void:
 
 	_viajando = true
 	var identificador := _puerta_elegida.identificador
+	var arbol := get_tree()
+	var posicion_regreso := _jugador.position
 	var resultado := get_tree().change_scene_to_packed(_puerta_elegida.escena_destino)
-	if resultado != OK:
+	if resultado == OK:
+		arbol.set_meta(META_POSICION_REGRESO, posicion_regreso)
+	else:
 		_viajando = false
 		_cerrar_dialogo()
 		push_error("No se pudo viajar desde la puerta %s: %s" % [identificador, error_string(resultado)])

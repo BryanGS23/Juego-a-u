@@ -16,6 +16,11 @@
 [ext_resource type="PackedScene" path="res://escenas/luz_fogata.tscn" id="luz_fogata"]
 [ext_resource type="Script" path="res://escenas/iluminacion_pueblo_central.gd" id="iluminacion_central"]
 
+[ext_resource type="Script" path="res://interfaz/centro_pueblo.gd" id="funciones_centro"]
+
+[sub_resource type="RectangleShape2D" id="PiesPueblo"]
+size = Vector2(36, 16)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_35bam"]
 distance = 7.7891846
 
@@ -3857,6 +3862,12 @@ b = Vector2(57, -3)
 a = Vector2(-25.644165, 0.61680603)
 b = Vector2(8.355835, -2.383194)
 
+[sub_resource type="RectangleShape2D" id="BaseBancoPueblo"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="BaseBarrilPueblo"]
+size = Vector2(76, 24)
+
 [node name="PuebloNivel1" type="Node2D" unique_id=736760217]
 script = ExtResource("5_nivel1")
 
@@ -3880,34 +3891,31 @@ tile_set = SubResource("TileSet_35bam")
 [node name="StaticBody2D" type="StaticBody2D" parent="TileMapLayer" unique_id=1797648971]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=592349915]
-position = Vector2(-169, 105)
-rotation = -0.14935379
-shape = SubResource("SegmentShape2D_3yqek")
-one_way_collision = true
+position = Vector2(-186, 150)
+shape = SubResource("BaseBancoPueblo")
 
 [node name="CollisionShape2D2" type="CollisionPolygon2D" parent="TileMapLayer/StaticBody2D" unique_id=1472794184]
-position = Vector2(-33.999992, 222)
-rotation = -0.23354745
-polygon = PackedVector2Array(37.204006, 29.408524, 147.96635, 42.324417, 147.54774, 27.904556, 89.91673, 14.12439, 40.3969, 11.665756, -23.44271, -13.800003, -66.01253, -3.3687592)
-one_way_collision = true
-one_way_collision_direction = Vector2(-0.47831586, 0.8781879)
+position = Vector2(0, 184)
+polygon = PackedVector2Array(-112, -12, -80, -36, 75, -36, 112, -12, 112, 12, 75, 36, -80, 36, -112, 12)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=669962225]
-position = Vector2(212, 118)
-shape = SubResource("SegmentShape2D_35bam")
-one_way_collision = true
+position = Vector2(201, 150)
+shape = SubResource("BaseBancoPueblo")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="TileMapLayer/StaticBody2D" unique_id=1689519070]
-position = Vector2(375.64417, 102.383194)
-shape = SubResource("SegmentShape2D_sd7ao")
-one_way_collision = true
+position = Vector2(350, 160)
+shape = SubResource("BaseBarrilPueblo")
 
 [node name="Player" parent="." unique_id=1088290252 instance=ExtResource("3_kx6bm")]
 position = Vector2(-2102, 144)
 exploracion_libre = true
-velocidad_exploracion = 250.0
+velocidad_exploracion = 295.0
 limites_verticales = Vector2(90, 200)
-impulso_salto_exploracion = 230.0
+impulso_salto_exploracion = 255.0
+
+[node name="CollisionShape2D" parent="Player" index="1"]
+position = Vector2(0, 46)
+shape = SubResource("PiesPueblo")
 
 [node name="Camera2D" parent="Player" index="2"]
 limit_left = -2278
@@ -3965,5 +3973,8 @@ escena_destino = ExtResource("destino_laberinto")
 mensaje_confirmacion = "¿Quieres entrar al Laberinto?"
 
 [node name="DialogoViaje" parent="." instance=ExtResource("dialogo_viaje")]
+
+[node name="FuncionesPueblo" type="CanvasLayer" parent="."]
+script = ExtResource("funciones_centro")
 
 [editable path="Player"]

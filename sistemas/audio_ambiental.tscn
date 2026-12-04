@@ -5,3 +5,4 @@
 [node name="AudioAmbiental" type="AudioStreamPlayer"]
 process_mode = 3
 script = ExtResource("1_audio")
+volumen_pueblo_db = -10.0

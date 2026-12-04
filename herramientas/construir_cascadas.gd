@@ -136,7 +136,7 @@ func construir() -> void:
 		s.scale = fondo.scale
 		s.position = Vector2(x,11)
 		s.z_index = -20
-		s.light_mask = 0
+		s.light_mask = 1
 		s.modulate = Color(0.66, 0.76, 0.84)
 		s.add_to_group("fondos_cascadas", true)
 		agregar(s)

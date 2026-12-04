@@ -14,6 +14,8 @@ var _pendientes: Array[String] = []
 var _actual: Dictionary = {}
 var _ultimo_aviso: int = -10000
 var _duracion_aviso: float = 0.0
+var sonido_letra: AudioStreamPlayer
+var sonido_acierto: AudioStreamPlayer
 
 @onready var entrada: LineEdit = get_node(CONTENIDO + "Entrada")
 @onready var mensaje: Label = get_node(CONTENIDO + "Mensaje")
@@ -24,6 +26,17 @@ var _duracion_aviso: float = 0.0
 
 
 func _ready() -> void:
+	sonido_acierto = preload("res://interfaz/sonido_acierto.gd").new()
+	add_child(sonido_acierto)
+	sonido_letra = AudioStreamPlayer.new()
+	sonido_letra.name = "SonidoLetra"
+	sonido_letra.stream = preload("res://assets/audio/efecto_recoger_letra.wav")
+	sonido_letra.volume_db = -6.0
+	sonido_letra.max_polyphony = 4
+	# La última letra abre un reto pausado; el efecto debe terminar de sonar.
+	sonido_letra.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(sonido_letra)
+	sonido_letra.bus = &"Efectos" if AudioServer.get_bus_index("Efectos") >= 0 else &"Master"
 	for letra in get_tree().get_nodes_in_group("letras_pueblo"):
 		if get_parent().is_ancestor_of(letra):
 			letra.recogida.connect(_al_recoger)
@@ -56,6 +69,7 @@ func _al_recoger(letra: Area2D, cuerpo: Node2D) -> void:
 		return
 	recogidas[letra.clave()] = true
 	letra.marcar_recogida()
+	sonido_letra.play()
 	_actualizar_hud()
 	if palabra_reunida(letra.palabra_id) and not letra.palabra_id in resueltas:
 		if not letra.palabra_id in _pendientes:
@@ -178,6 +192,8 @@ func _comprobar() -> void:
 		entrada.grab_focus()
 		return
 	resueltas.append(str(_actual.id))
+	sonido_acierto.play()
+	ProgresoOscuridad.registrar_palabra(str(_actual.referencia), str(_actual.significado))
 	entrada.editable = false
 	_actualizar_entrada()
 	comprobar.hide()
